@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Festival Finds - Diwali Special Collection | BazaaaaaarOne</title>
+    
+    <!-- SEO Meta Tags -->
+    <meta name="description" content="Celebrate Diwali with BazaaaaaarOne's special festive collection. Laxmi Ganesh idols, gift hampers, home décor, lights & more. Free delivery above ₹499.">
+    <meta name="keywords" content="diwali gifts, laxmi ganesh idols, festive hampers, diwali lights, home décor, pooja thalis, festival gifts, diwali shopping, Delhi NCR">
+    
+    <!-- Fonts and Icons -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Stylesheets -->
+    <link rel="stylesheet" href="css/styles.css">
+    
+    <!-- TailwindCSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'marigold': '#FF8C42',
+                        'deep-red': '#C5282F',
+                        'teal': '#20B2AA',
+                        'gold': '#FFD700',
+                        'warm-orange': '#FF6B35',
+                        'cream': '#FFF8E7'
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar fixed top-0 w-full z-50 bg-white/95 backdrop-blur-lg border-b border-marigold/10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <div class="flex items-center">
+                    <a href="index.html" class="flex items-center space-x-2">
+                        <div class="w-10 h-10 bg-gradient-to-r from-marigold to-warm-orange rounded-full flex items-center justify-center">
+                            <i class="fas fa-store text-white text-lg"></i>
+                        </div>
+                        <span class="text-xl font-bold bg-gradient-to-r from-marigold to-deep-red bg-clip-text text-transparent">
+                            BazaaaaaarOne
+                        </span>
+                    </a>
+                </div>
+
+                <div class="hidden md:flex items-center space-x-8">
+                    <a href="index.html" class="nav-link">Home</a>
+                    <a href="categories.html" class="nav-link">Categories</a>
+                    <a href="festival-finds.html" class="nav-link text-marigold font-semibold">Festival Finds</a>
+                    <a href="deals.html" class="nav-link">Deals</a>
+                    <a href="contact.html" class="nav-link">Contact</a>
+                </div>
+
+                <div class="flex items-center space-x-4">
+                    <button class="cart-toggle relative p-2 hover:text-marigold transition-colors">
+                        <i class="fas fa-shopping-cart text-lg"></i>
+                        <span class="cart-count absolute -top-1 -right-1 bg-red-500 text-white text-xs rounded-full w-5 h-5 flex items-center justify-center">0</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Banner -->
+    <section class="festival-banner pt-16 min-h-[70vh] flex items-center relative overflow-hidden">
+        <!-- Animated Background Elements -->
+        <div class="absolute inset-0 overflow-hidden">
+            <div class="absolute top-20 left-10 text-6xl animate-bounce">🪔</div>
+            <div class="absolute top-32 right-20 text-4xl animate-pulse">✨</div>
+            <div class="absolute bottom-32 left-20 text-5xl float">🏮</div>
+            <div class="absolute bottom-20 right-10 text-6xl sparkle">🎇</div>
+            <div class="absolute top-1/2 left-1/4 text-3xl animate-spin">🌟</div>
+        </div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="text-center text-white">
+                <h1 class="text-5xl md:text-7xl font-bold mb-8 leading-tight">
+                    🪔 <span class="bg-gradient-to-r from-gold to-yellow-300 bg-clip-text text-transparent">Festival Finds</span> 🪔
+                </h1>
+                <h2 class="text-3xl md:text-4xl font-semibold mb-6">
+                    Diwali Special Collection
+                </h2>
+                <p class="text-xl md:text-2xl mb-8 opacity-90 max-w-4xl mx-auto">
+                    Illuminate your celebrations with our handpicked festive collection.<br>
+                    <span class="font-bold">Limited Stock • COD Available • Free Delivery Above ₹499</span>
+                </p>
+
+                <!-- Festival Countdown -->
+                <div class="festival-countdown bg-white/15 backdrop-blur-md rounded-3xl p-8 mb-12 glass-card max-w-2xl mx-auto">
+                    <h3 class="text-2xl font-bold mb-6">🎆 Diwali Countdown 🎆</h3>
+                    <div id="countdown-timer" class="text-3xl font-bold"></div>
+                    <p class="mt-4 text-lg opacity-80">Hurry! Festival offers ending soon</p>
+                </div>
+
+                <!-- Quick Category Nav -->
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-4 max-w-4xl mx-auto">
+                    <a href="#idols" class="glass-card p-4 hover:bg-white/20 transition-all duration-300">
+                        <div class="text-3xl mb-2">🏮</div>
+                        <p class="font-semibold">Idols</p>
+                    </a>
+                    <a href="#hampers" class="glass-card p-4 hover:bg-white/20 transition-all duration-300">
+                        <div class="text-3xl mb-2">🎁</div>
+                        <p class="font-semibold">Hampers</p>
+                    </a>
+                    <a href="#decor" class="glass-card p-4 hover:bg-white/20 transition-all duration-300">
+                        <div class="text-3xl mb-2">✨</div>
+                        <p class="font-semibold">Décor</p>
+                    </a>
+                    <a href="#lights" class="glass-card p-4 hover:bg-white/20 transition-all duration-300">
+                        <div class="text-3xl mb-2">💡</div>
+                        <p class="font-semibold">Lights</p>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Laxmi Ganesh Idols Section -->
+    <section id="idols" class="py-20 bg-cream">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl md:text-5xl font-bold text-gray-800 mb-6">
+                    🏮 Laxmi Ganesh Idols 🏮
+                </h2>
+                <p class="text-xl text-gray-600 max-w-3xl mx-auto">
+                    Invite prosperity and good fortune with our beautiful handcrafted idols
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-4 gap-8">
+                <!-- Sample Idol Products -->
+                <div class="product-card relative" data-product-id="f1" data-category="festival" data-age-range="all">
+                    <div class="product-badge badge-festive">Festive Special</div>
+                    <img src="https://images.unsplash.com/photo-1578662996442-48f60103fc96?w=300&h=300&fit=crop" 
+                         alt="Handcrafted Laxmi Ganesh Idol" 
+                         class="product-image w-full h-64 object-cover">
+                    <div class="p-6">
+                        <h3 class="product-title font-semibold text-gray-800 mb-2">Handcrafted Laxmi Ganesh Idol</h3>
+                        <p class="text-sm text-gray-600 mb-4">Premium quality eco-friendly idol (6 inches)</p>
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="product-price text-xl font-bold text-marigold" data-price="1299">₹1,299</span>
+                            <div class="bg-green-100 text-green-800 px-2 py-1 rounded text-sm font-medium">
+                                Limited Stock
+                            </div>
+                        </div>
+                        <div class="flex gap-2">
+                            <button class="add-to-cart flex-1 btn bg-gray-100 text-gray-700 hover:bg-gray-200 text-sm">
+                                <i class="fas fa-shopping-cart"></i>
+                                Add to Cart
+                            </button>
+                            <button class="whatsapp-order btn btn-whatsapp text-sm">
+                                <i class="fab fa-whatsapp"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="product-card relative" data-product-id="f2" data-category="festival" data-age-range="all">
+                    <div class="product-badge badge-new">New</div>
+                    <img src="https://images.unsplash.com/photo-1578662996442-48f60103fc96?w=300&h=300&fit=crop" 
+                         alt="Golden Laxmi Idol" 
+                         class="product-image w-full h-64 object-cover">
+                    <div class="p-6">
+                        <h3 class="product-title font-semibold text-gray-800 mb-2">Golden Laxmi Idol</h3>
+                        <p class="text-sm text-gray-600 mb-4">Beautiful gold-plated finish (4 inches)</p>
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="product-price text-xl font-bold text-marigold" data-price="899">₹899</span>
+                            <div class="bg-red-100 text-red-800 px-2 py-1 rounded text-sm font-medium">
+                                Hot Sale
+                            </div>
+                        </div>
+                        <div class="flex gap-2">
+                            <button class="add-to-cart flex-1 btn bg-gray-100 text-gray-700 hover:bg-gray-200 text-sm">
+                                <i class="fas fa-shopping-cart"></i>
+                                Add to Cart
+                            </button>
+                            <button class="whatsapp-order btn btn-whatsapp text-sm">
+                                <i class="fab fa-whatsapp"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="product-card relative" data-product-id="f3" data-category="festival" data-age-range="all">
+                    <div class="product-badge badge-festive">Bestseller</div>
+                    <img src="https://images.unsplash.com/photo-1578662996442-48f60103fc96?w=300&h=300&fit=crop" 
+                         alt="Marble Ganesh Idol" 
+                         class="product-image w-full h-64 object-cover">
+                    <div class="p-6">
+                        <h3 class="product-title font-semibold text-gray-800 mb-2">Marble Ganesh Idol</h3>
+                        <p class="text-sm text-gray-600 mb-4">Elegant white marble idol (8 inches)</p>
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="product-price text-xl font-bold text-marigold" data-price="1799">₹1,799</span>
+                            <div class="bg-gold text-deep-red px-2 py-1 rounded text-sm font-medium">
+                                Premium
+                            </div>
+                        </div>
+                        <div class="flex gap-2">
+                            <button class="add-to-cart flex-1 btn bg-gray-100 text-gray-700 hover:bg-gray-200 text-sm">
+                                <i class="fas fa-shopping-cart"></i>
+                                Add to Cart
+                            </button>
+                            <button class="whatsapp-order btn btn-whatsapp text-sm">
+                                <i class="fab fa-whatsapp"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="product-card relative" data-product-id="f4" data-category="festival" data-age-range="all">
+                    <div class="product-badge badge-new">Limited Edition</div>
+                    <img src="https://images.unsplash.com/photo-1578662996442-48f60103fc96?w=300&h=300&fit=crop" 
+                         alt="Designer Pooja Thali Set" 
+                         class="product-image w-full h-64 object-cover">
+                    <div class="p-6">
+                        <h3 class="product-title font-semibold text-gray-800 mb-2">Designer Pooja Thali Set</h3>
+                        <p class="text-sm text-gray-600 mb-4">Complete brass thali with accessories</p>
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="product-price text-xl font-bold text-marigold" data-price="2199">₹2,199</span>
+                            <div class="bg-purple-100 text-purple-800 px-2 py-1 rounded text-sm font-medium">
+                                Gift Ready
+                            </div>
+                        </div>
+                        <div class="flex gap-2">
+                            <button class="add-to-cart flex-1 btn bg-gray-100 text-gray-700 hover:bg-gray-200 text-sm">
+                                <i class="fas fa-shopping-cart"></i>
+                                Add to Cart
+                            </button>
+                            <button class="whatsapp-order btn btn-whatsapp text-sm">
+                                <i class="fab fa-whatsapp"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gift Hampers Section -->
+    <section id="hampers" class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl md:text-5xl font-bold text-gray-800 mb-6">
+                    🎁 Festive Gift Hampers 🎁
+                </h2>
+                <p class="text-xl text-gray-600 max-w-3xl mx-auto">
+                    Perfectly curated gift boxes for your loved ones this Diwali
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Sample Hamper Products -->
+                <div class="product-card relative" data-product-id="h1" data-category="gifts" data-age-range="all">
+                    <div class="product-badge badge-festive">Premium Box</div>
+                    <img src="https://images.unsplash.com/photo-1513475382585-d06e58bcb0e0?w=400&h=300&fit=crop" 
+                         alt="Deluxe Diwali Hamper" 
+                         class="product-image w-full h-64 object-cover">
+                    <div class="p-6">
+                        <h3 class="product-title font-semibold text-gray-800 mb-2">Deluxe Diwali Hamper</h3>
+                        <p class="text-sm text-gray-600 mb-4">Sweets, dry fruits, diyas & decorative items</p>
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="product-price text-xl font-bold text-marigold" data-price="2999">₹2,999</span>
+                            <div class="bg-gold text-deep-red px-2 py-1 rounded text-sm font-medium">
+                                Corporate Gift
+                            </div>
+                        </div>
+                        <div class="flex gap-2">
+                            <button class="add-to-cart flex-1 btn bg-gray-100 text-gray-700 hover:bg-gray-200 text-sm">
+                                <i class="fas fa-shopping-cart"></i>
+                                Add to Cart
+                            </button>
+                            <button class="whatsapp-order btn btn-whatsapp text-sm">
+                                <i class="fab fa-whatsapp"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="product-card relative" data-product-id="h2" data-category="gifts" data-age-range="all">
+                    <div class="product-badge badge-bestseller">Bestseller</div>
+                    <img src="https://images.unsplash.com/photo-1513475382585-d06e58bcb0e0?w=400&h=300&fit=crop" 
+                         alt="Family Celebration Box" 
+                         class="product-image w-full h-64 object-cover">
+                    <div class="p-6">
+                        <h3 class="product-title font-semibold text-gray-800 mb-2">Family Celebration Box</h3>
+                        <p class="text-sm text-gray-600 mb-4">Perfect for family gifting & celebrations</p>
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="product-price text-xl font-bold text-marigold" data-price="1599">₹1,599</span>
+                            <div class="bg-green-100 text-green-800 px-2 py-1 rounded text-sm font-medium">
+                                Best Value
+                            </div>
+                        </div>
+                        <div class="flex gap-2">
+                            <button class="add-to-cart flex-1 btn bg-gray-100 text-gray-700 hover:bg-gray-200 text-sm">
+                                <i class="fas fa-shopping-cart"></i>
+                                Add to Cart
+                            </button>
+                            <button class="whatsapp-order btn btn-whatsapp text-sm">
+                                <i class="fab fa-whatsapp"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="product-card relative" data-product-id="h3" data-category="gifts" data-age-range="all">
+                    <div class="product-badge badge-new">New Launch</div>
+                    <img src="https://images.unsplash.com/photo-1513475382585-d06e58bcb0e0?w=400&h=300&fit=crop" 
+                         alt="Sweet & Savory Hamper" 
+                         class="product-image w-full h-64 object-cover">
+                    <div class="p-6">
+                        <h3 class="product-title font-semibold text-gray-800 mb-2">Sweet & Savory Hamper</h3>
+                        <p class="text-sm text-gray-600 mb-4">Mix of traditional sweets & savory snacks</p>
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="product-price text-xl font-bold text-marigold" data-price="999">₹999</span>
+                            <div class="bg-orange-100 text-orange-800 px-2 py-1 rounded text-sm font-medium">
+                                Quick Gift
+                            </div>
+                        </div>
+                        <div class="flex gap-2">
+                            <button class="add-to-cart flex-1 btn bg-gray-100 text-gray-700 hover:bg-gray-200 text-sm">
+                                <i class="fas fa-shopping-cart"></i>
+                                Add to Cart
+                            </button>
+                            <button class="whatsapp-order btn btn-whatsapp text-sm">
+                                <i class="fab fa-whatsapp"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Special Offers Banner -->
+    <section class="py-16 bg-gradient-to-r from-deep-red via-marigold to-gold">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center text-white">
+            <h2 class="text-4xl md:text-5xl font-bold mb-6">
+                🎇 Limited Time Offer 🎇
+            </h2>
+            <p class="text-xl md:text-2xl mb-8">
+                Buy 2 Get 1 FREE on all festival hampers!
+            </p>
+            <div class="bg-white/20 backdrop-blur-md rounded-2xl p-8 max-w-2xl mx-auto">
+                <p class="text-lg mb-4">Use Code: <span class="font-bold text-2xl">DIWALI25</span></p>
+                <p class="text-sm opacity-80">Valid till stocks last • Free delivery above ₹499</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact WhatsApp Section -->
+    <section class="py-20 bg-cream">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <div class="glass-card-light p-12 rounded-3xl">
+                <h2 class="text-3xl md:text-4xl font-bold text-gray-800 mb-6">
+                    Order in 1 Click on WhatsApp! 📱
+                </h2>
+                <p class="text-lg text-gray-600 mb-8">
+                    Quick and easy ordering through WhatsApp. Our team will confirm your order within minutes.
+                </p>
+                <<a href="https://wa.me/916202815368?text=Hi! I want to explore your Diwali Festival collection"
+                   class="btn btn-whatsapp text-xl px-12 py-4" target="_blank">
+                    <i class="fab fa-whatsapp text-2xl"></i>
+                    Order on WhatsApp
+                </a>
+                <div class="mt-8 grid grid-cols-1 md:grid-cols-3 gap-6 text-center">
+                    <div>
+                        <i class="fas fa-shipping-fast text-2xl text-marigold mb-2"></i>
+                        <p class="font-semibold">Free Delivery</p>
+                        <p class="text-sm text-gray-600">Above ₹499</p>
+                    </div>
+                    <div>
+                        <i class="fas fa-money-bill-wave text-2xl text-marigold mb-2"></i>
+                        <p class="font-semibold">COD Available</p>
+                        <p class="text-sm text-gray-600">Pay on delivery</p>
+                    </div>
+                    <div>
+                        <i class="fas fa-clock text-2xl text-marigold mb-2"></i>
+                        <p class="font-semibold">Quick Delivery</p>
+                        <p class="text-sm text-gray-600">Same day in Delhi/NCR</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+            <div class="grid md:grid-cols-4 gap-8">
+                <div>
+                    <div class="flex items-center space-x-2 mb-6">
+                        <div class="w-8 h-8 bg-gradient-to-r from-marigold to-warm-orange rounded-full flex items-center justify-center">
+                            <i class="fas fa-store text-white"></i>
+                        </div>
+                        <span class="text-xl font-bold">BazaaaaaarOne</span>
+                    </div>
+                    <p class="text-gray-400 mb-4">
+                        Your trusted partner for all festive celebrations. Spreading joy across Delhi/NCR.
+                    </p>
+                </div>
+
+                <div>
+                    <h3 class="text-lg font-semibold mb-6">Festival Collections</h3>
+                    <ul class="space-y-3">
+                        <li><a href="#idols" class="text-gray-400 hover:text-white">Laxmi Ganesh Idols</a></li>
+                        <li><a href="#hampers" class="text-gray-400 hover:text-white">Gift Hampers</a></li>
+                        <li><a href="#decor" class="text-gray-400 hover:text-white">Home Décor</a></li>
+                        <li><a href="#lights" class="text-gray-400 hover:text-white">Festival Lights</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h3 class="text-lg font-semibold mb-6">Quick Links</h3>
+                    <ul class="space-y-3">
+                        <li><a href="index.html" class="text-gray-400 hover:text-white">Home</a></li>
+                        <li><a href="categories.html" class="text-gray-400 hover:text-white">All Categories</a></li>
+                        <li><a href="deals.html" class="text-gray-400 hover:text-white">Deals</a></li>
+                        <li><a href="contact.html" class="text-gray-400 hover:text-white">Contact</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h3 class="text-lg font-semibold mb-6">Connect With Us</h3>
+                    <div class="space-y-4">
+                        <a href="https://instagram.com/anikettt.tsx" target="_blank" class="flex items-center text-gray-400 hover:text-pink-400 transition-colors">
+                            <i class="fab fa-instagram text-2xl mr-3"></i>
+                            <span>@anikettt.tsx</span>
+                        </a>
+                        <a href="mailto:prashataniket025@gmail.com" class="flex items-center text-gray-400 hover:text-blue-400 transition-colors">
+                            <i class="fas fa-envelope text-xl mr-3"></i>
+                            <span>prashataniket025@gmail.com</span>
+                        </a>
+                        <a href="tel:+916202815368" class="flex items-center text-gray-400 hover:text-green-400 transition-colors">
+                            <i class="fas fa-phone text-xl mr-3"></i>
+                            <span>+91 62028 15368</span>
+                        </a>
+                        <a href="https://wa.me/916202815368" target="_blank" class="flex items-center text-gray-400 hover:text-green-400 transition-colors">
+                            <i class="fab fa-whatsapp text-2xl mr-3"></i>
+                            <span>WhatsApp Orders</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- WhatsApp Floating Button -->
+    <a href="https://wa.me/916202815368" class="whatsapp-float" target="_blank">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <!-- JavaScript -->
+    <script src="js/resilience.js"></script>
+    <script src="js/cart.js"></script>
+    <script src="js/festival.js"></script>
+    <script src="js/main.js"></script>
+    <script>
+        // Initialize Diwali countdown
+        initFestivalCountdown('2024-11-01');
+    </script>
+</body>
+</html>

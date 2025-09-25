@@ -1,0 +1,383 @@
+version: '3.8'
+
+services:
+  # Infrastructure Services
+  mysql:
+    image: mysql:8.0
+    container_name: bazaar-mysql
+    environment:
+      MYSQL_ROOT_PASSWORD: ${DB_ROOT_PASSWORD:-bazaarmysql123}
+      MYSQL_DATABASE: ${DB_NAME:-bazaaaaaar_one}
+      MYSQL_USER: ${DB_USER:-bazaaruser}
+      MYSQL_PASSWORD: ${DB_PASSWORD:-bazaarpass123}
+    ports:
+      - "3307:3306"
+    volumes:
+      - mysql_data:/var/lib/mysql
+      - ./database/bazaaaaaar_schema.sql:/docker-entrypoint-initdb.d/init.sql
+    networks:
+      - bazaar-network
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost"]
+      timeout: 20s
+      retries: 10
+      interval: 10s
+      start_period: 30s
+
+  redis:
+    image: redis:7-alpine
+    container_name: bazaar-redis
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis_data:/data
+      - ./infrastructure/redis.conf:/usr/local/etc/redis/redis.conf
+    command: redis-server /usr/local/etc/redis/redis.conf
+    networks:
+      - bazaar-network
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 3s
+      retries: 5
+
+  # Monitoring Stack
+  prometheus:
+    image: prom/prometheus:latest
+    container_name: bazaar-prometheus
+    ports:
+      - "9090:9090"
+    volumes:
+      - ./monitoring/prometheus.yml:/etc/prometheus/prometheus.yml
+      - prometheus_data:/prometheus
+    command:
+      - '--config.file=/etc/prometheus/prometheus.yml'
+      - '--storage.tsdb.path=/prometheus'
+      - '--web.console.libraries=/etc/prometheus/console_libraries'
+      - '--web.console.templates=/etc/prometheus/consoles'
+      - '--storage.tsdb.retention.time=200h'
+      - '--web.enable-lifecycle'
+    networks:
+      - bazaar-network
+    restart: unless-stopped
+
+  grafana:
+    image: grafana/grafana:latest
+    container_name: bazaar-grafana
+    ports:
+      - "3010:3000"
+    environment:
+      GF_SECURITY_ADMIN_PASSWORD: ${GRAFANA_PASSWORD:-admin123}
+    volumes:
+      - grafana_data:/var/lib/grafana
+      - ./monitoring/grafana/dashboards:/etc/grafana/provisioning/dashboards
+      - ./monitoring/grafana/datasources:/etc/grafana/provisioning/datasources
+    networks:
+      - bazaar-network
+    restart: unless-stopped
+
+  loki:
+    image: grafana/loki:latest
+    container_name: bazaar-loki
+    ports:
+      - "3100:3100"
+    volumes:
+      - ./monitoring/loki.yml:/etc/loki/local-config.yaml
+    command: -config.file=/etc/loki/local-config.yaml
+    networks:
+      - bazaar-network
+    restart: unless-stopped
+
+  promtail:
+    image: grafana/promtail:latest
+    container_name: bazaar-promtail
+    volumes:
+      - ./monitoring/promtail.yml:/etc/promtail/config.yml
+      - ./monitoring/logs:/var/log
+    command: -config.file=/etc/promtail/config.yml
+    networks:
+      - bazaar-network
+    restart: unless-stopped
+
+  # Load Balancer
+  nginx:
+    image: nginx:alpine
+    container_name: bazaar-nginx
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./infrastructure/nginx-simple.conf:/etc/nginx/nginx.conf
+      - ./ssl:/etc/nginx/ssl
+      - .:/usr/share/nginx/html
+    depends_on:
+      - api-gateway
+    networks:
+      - bazaar-network
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "wget", "--quiet", "--tries=1", "--spider", "http://localhost/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+
+  # Microservices
+  api-gateway:
+    build:
+      context: ./microservices/api-gateway
+      dockerfile: Dockerfile
+    container_name: bazaar-api-gateway
+    ports:
+      - "3000:3000"
+    environment:
+      NODE_ENV: ${NODE_ENV:-production}
+      DB_HOST: mysql
+      DB_USER: ${DB_USER:-bazaaruser}
+      DB_PASSWORD: ${DB_PASSWORD:-bazaarpass123}
+      DB_NAME: ${DB_NAME:-bazaaaaaar_one}
+      REDIS_HOST: redis
+      REDIS_PORT: 6379
+      PRODUCT_SERVICE_URL: http://product-service:3001
+      ORDER_SERVICE_URL: http://order-service:3002
+      USER_SERVICE_URL: http://user-service:3003
+      NOTIFICATION_SERVICE_URL: http://notification-service:3004
+      GLOBAL_RATE_LIMIT: 1000
+      FEATURE_NEW_CHECKOUT: ${FEATURE_NEW_CHECKOUT:-true}
+      FEATURE_FESTIVAL_MODE: ${FEATURE_FESTIVAL_MODE:-true}
+      FEATURE_ADVANCED_SEARCH: ${FEATURE_ADVANCED_SEARCH:-false}
+    volumes:
+      - ./monitoring/logs:/app/logs
+    depends_on:
+      mysql:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    networks:
+      - bazaar-network
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:3000/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
+
+  product-service:
+    build:
+      context: ./microservices/product-service
+      dockerfile: Dockerfile
+    container_name: bazaar-product-service
+    ports:
+      - "3001:3001"
+    environment:
+      NODE_ENV: ${NODE_ENV:-production}
+      DB_HOST: mysql
+      DB_USER: ${DB_USER:-bazaaruser}
+      DB_PASSWORD: ${DB_PASSWORD:-bazaarpass123}
+      DB_NAME: ${DB_NAME:-bazaaaaaar_one}
+      REDIS_HOST: redis
+      REDIS_PORT: 6379
+    depends_on:
+      mysql:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    networks:
+      - bazaar-network
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:3001/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
+    deploy:
+      resources:
+        limits:
+          cpus: '1.0'
+          memory: 512M
+        reservations:
+          cpus: '0.5'
+          memory: 256M
+
+  order-service:
+    build:
+      context: ./microservices/order-service
+      dockerfile: Dockerfile
+    container_name: bazaar-order-service
+    ports:
+      - "3002:3002"
+    environment:
+      NODE_ENV: ${NODE_ENV:-production}
+      DB_HOST: mysql
+      DB_USER: ${DB_USER:-bazaaruser}
+      DB_PASSWORD: ${DB_PASSWORD:-bazaarpass123}
+      DB_NAME: ${DB_NAME:-bazaaaaaar_one}
+      REDIS_HOST: redis
+      REDIS_PORT: 6379
+      WHATSAPP_API_URL: ${WHATSAPP_API_URL:-https://api.whatsapp.com}
+      WHATSAPP_TOKEN: ${WHATSAPP_TOKEN:-your_whatsapp_token}
+    depends_on:
+      mysql:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    networks:
+      - bazaar-network
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:3002/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
+    deploy:
+      resources:
+        limits:
+          cpus: '1.0'
+          memory: 512M
+
+  user-service:
+    build:
+      context: ./microservices/user-service
+      dockerfile: Dockerfile
+    container_name: bazaar-user-service
+    ports:
+      - "3003:3003"
+    environment:
+      NODE_ENV: ${NODE_ENV:-production}
+      DB_HOST: mysql
+      DB_USER: ${DB_USER:-bazaaruser}
+      DB_PASSWORD: ${DB_PASSWORD:-bazaarpass123}
+      DB_NAME: ${DB_NAME:-bazaaaaaar_one}
+      REDIS_HOST: redis
+      REDIS_PORT: 6379
+      JWT_SECRET: ${JWT_SECRET:-your_jwt_secret_here}
+    depends_on:
+      mysql:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    networks:
+      - bazaar-network
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:3003/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
+
+  notification-service:
+    build:
+      context: ./microservices/notification-service
+      dockerfile: Dockerfile
+    container_name: bazaar-notification-service
+    ports:
+      - "3004:3004"
+    environment:
+      NODE_ENV: ${NODE_ENV:-production}
+      DB_HOST: mysql
+      DB_USER: ${DB_USER:-bazaaruser}
+      DB_PASSWORD: ${DB_PASSWORD:-bazaarpass123}
+      DB_NAME: ${DB_NAME:-bazaaaaaar_one}
+      REDIS_HOST: redis
+      REDIS_PORT: 6379
+      WHATSAPP_API_URL: ${WHATSAPP_API_URL}
+      WHATSAPP_TOKEN: ${WHATSAPP_TOKEN}
+      SMTP_HOST: ${SMTP_HOST}
+      SMTP_PORT: ${SMTP_PORT}
+      SMTP_USER: ${SMTP_USER}
+      SMTP_PASS: ${SMTP_PASS}
+    depends_on:
+      mysql:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    networks:
+      - bazaar-network
+    restart: unless-stopped
+
+  # Blue-Green Deployment Services
+  api-gateway-green:
+    build:
+      context: ./microservices/api-gateway
+      dockerfile: Dockerfile
+    container_name: bazaar-api-gateway-green
+    ports:
+      - "3050:3000"
+    environment:
+      NODE_ENV: ${NODE_ENV:-production}
+      DB_HOST: mysql
+      DB_USER: ${DB_USER:-bazaaruser}
+      DB_PASSWORD: ${DB_PASSWORD:-bazaarpass123}
+      DB_NAME: ${DB_NAME:-bazaaaaaar_one}
+      REDIS_HOST: redis
+      REDIS_PORT: 6379
+      PRODUCT_SERVICE_URL: http://product-service-green:3001
+      ORDER_SERVICE_URL: http://order-service-green:3002
+    depends_on:
+      mysql:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    networks:
+      - bazaar-network
+    restart: "no"
+    profiles:
+      - green-deployment
+
+  product-service-green:
+    build:
+      context: ./microservices/product-service
+      dockerfile: Dockerfile
+    container_name: bazaar-product-service-green
+    ports:
+      - "3051:3001"
+    environment:
+      NODE_ENV: ${NODE_ENV:-production}
+      DB_HOST: mysql
+      DB_USER: ${DB_USER:-bazaaruser}
+      DB_PASSWORD: ${DB_PASSWORD:-bazaarpass123}
+      DB_NAME: ${DB_NAME:-bazaaaaaar_one}
+      REDIS_HOST: redis
+      REDIS_PORT: 6379
+    depends_on:
+      mysql:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    networks:
+      - bazaar-network
+    restart: "no"
+    profiles:
+      - green-deployment
+
+  # Circuit Breaker Dashboard
+  hystrix-dashboard:
+    image: mlabouardy/hystrix-dashboard:latest
+    container_name: bazaar-hystrix-dashboard
+    ports:
+      - "8080:8080"
+    networks:
+      - bazaar-network
+    restart: unless-stopped
+
+networks:
+  bazaar-network:
+    driver: bridge
+    ipam:
+      config:
+        - subnet: 172.20.0.0/16
+
+volumes:
+  mysql_data:
+    driver: local
+  redis_data:
+    driver: local
+  prometheus_data:
+    driver: local
+  grafana_data:
+    driver: local

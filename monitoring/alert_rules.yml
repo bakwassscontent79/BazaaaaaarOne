@@ -1,0 +1,97 @@
+# BazaaaaaarOne Alert Rules
+groups:
+  - name: bazaar-api-alerts
+    rules:
+      - alert: HighErrorRate
+        expr: rate(http_requests_total{status_code=~"5.."}[5m]) > 0.1
+        for: 5m
+        labels:
+          severity: critical
+        annotations:
+          summary: "High error rate detected"
+          description: "Error rate is {{ $value }} errors per second"
+
+      - alert: HighResponseTime
+        expr: histogram_quantile(0.95, rate(http_request_duration_seconds_bucket[5m])) > 2
+        for: 5m
+        labels:
+          severity: warning
+        annotations:
+          summary: "High response time"
+          description: "95th percentile response time is {{ $value }} seconds"
+
+      - alert: CircuitBreakerOpen
+        expr: circuit_breaker_state == 1
+        for: 1m
+        labels:
+          severity: critical
+        annotations:
+          summary: "Circuit breaker is open"
+          description: "Circuit breaker for {{ $labels.service }} is open"
+
+  - name: bazaar-infrastructure-alerts
+    rules:
+      - alert: HighCpuUsage
+        expr: 100 - (avg by(instance) (rate(node_cpu_seconds_total{mode="idle"}[5m])) * 100) > 80
+        for: 5m
+        labels:
+          severity: warning
+        annotations:
+          summary: "High CPU usage"
+          description: "CPU usage is {{ $value }}%"
+
+      - alert: HighMemoryUsage
+        expr: (node_memory_MemTotal_bytes - node_memory_MemAvailable_bytes) / node_memory_MemTotal_bytes * 100 > 90
+        for: 5m
+        labels:
+          severity: critical
+        annotations:
+          summary: "High memory usage"
+          description: "Memory usage is {{ $value }}%"
+
+      - alert: DatabaseConnectionsHigh
+        expr: mysql_global_status_threads_connected > 100
+        for: 5m
+        labels:
+          severity: warning
+        annotations:
+          summary: "High database connections"
+          description: "MySQL connections: {{ $value }}"
+
+      - alert: RedisMemoryHigh
+        expr: redis_memory_used_bytes / redis_memory_max_bytes * 100 > 90
+        for: 5m
+        labels:
+          severity: warning
+        annotations:
+          summary: "Redis memory usage high"
+          description: "Redis memory usage is {{ $value }}%"
+
+  - name: bazaar-business-alerts
+    rules:
+      - alert: LowConversionRate
+        expr: rate(whatsapp_orders_total[1h]) / rate(product_views_total[1h]) < 0.01
+        for: 15m
+        labels:
+          severity: warning
+        annotations:
+          summary: "Low conversion rate"
+          description: "Conversion rate is {{ $value }}"
+
+      - alert: FestivalProductsUnavailable
+        expr: up{job="product-service"} == 0 and festival_season == 1
+        for: 2m
+        labels:
+          severity: critical
+        annotations:
+          summary: "Festival products service down during festival season"
+          description: "Product service is down during important festival period"
+
+      - alert: HighCartAbandonmentRate
+        expr: rate(cart_abandonment_total[1h]) / rate(cart_creation_total[1h]) > 0.7
+        for: 10m
+        labels:
+          severity: warning
+        annotations:
+          summary: "High cart abandonment rate"
+          description: "Cart abandonment rate is {{ $value }}"

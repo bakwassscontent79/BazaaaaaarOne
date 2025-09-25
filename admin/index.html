@@ -1,0 +1,533 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - BazaaaaaarOne</title>
+    
+    <!-- Fonts and Icons -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- TailwindCSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'marigold': '#FF8C42',
+                        'deep-red': '#C5282F',
+                        'teal': '#20B2AA',
+                        'gold': '#FFD700',
+                        'warm-orange': '#FF6B35',
+                        'cream': '#FFF8E7'
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <style>
+        .sidebar-active { background: linear-gradient(135deg, #FF8C42, #FF6B35); color: white; }
+        .admin-card { background: rgba(255, 255, 255, 0.95); backdrop-filter: blur(10px); border: 1px solid rgba(255, 140, 66, 0.1); }
+    </style>
+</head>
+<body class="bg-gradient-to-br from-cream to-orange-50 font-poppins">
+    
+    <!-- Admin Header -->
+    <header class="bg-white shadow-lg border-b border-marigold/20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <div class="flex items-center">
+                    <div class="w-10 h-10 bg-gradient-to-r from-marigold to-warm-orange rounded-full flex items-center justify-center">
+                        <i class="fas fa-store text-white text-lg"></i>
+                    </div>
+                    <h1 class="ml-3 text-xl font-bold text-gray-800">BazaaaaaarOne Admin</h1>
+                </div>
+                
+                <div class="flex items-center space-x-4">
+                    <span class="text-gray-600">Welcome, Admin</span>
+                    <a href="../index.html" class="text-marigold hover:text-deep-red">
+                        <i class="fas fa-external-link-alt"></i> View Site
+                    </a>
+                    <button class="text-red-500 hover:text-red-700">
+                        <i class="fas fa-sign-out-alt"></i> Logout
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <div class="flex">
+        <!-- Sidebar -->
+        <aside class="w-64 min-h-screen bg-white shadow-lg">
+            <nav class="mt-8">
+                <div class="px-4 space-y-2">
+                    <a href="#dashboard" class="nav-item sidebar-active flex items-center px-4 py-3 rounded-lg transition-colors">
+                        <i class="fas fa-tachometer-alt mr-3"></i>
+                        Dashboard
+                    </a>
+                    <a href="#products" class="nav-item flex items-center px-4 py-3 text-gray-600 hover:bg-marigold hover:text-white rounded-lg transition-colors">
+                        <i class="fas fa-box mr-3"></i>
+                        Products
+                    </a>
+                    <a href="#orders" class="nav-item flex items-center px-4 py-3 text-gray-600 hover:bg-marigold hover:text-white rounded-lg transition-colors">
+                        <i class="fas fa-shopping-cart mr-3"></i>
+                        Orders
+                    </a>
+                    <a href="#categories" class="nav-item flex items-center px-4 py-3 text-gray-600 hover:bg-marigold hover:text-white rounded-lg transition-colors">
+                        <i class="fas fa-tags mr-3"></i>
+                        Categories
+                    </a>
+                    <a href="#festivals" class="nav-item flex items-center px-4 py-3 text-gray-600 hover:bg-marigold hover:text-white rounded-lg transition-colors">
+                        <i class="fas fa-star mr-3"></i>
+                        Festival Collections
+                    </a>
+                    <a href="#reports" class="nav-item flex items-center px-4 py-3 text-gray-600 hover:bg-marigold hover:text-white rounded-lg transition-colors">
+                        <i class="fas fa-chart-bar mr-3"></i>
+                        Reports
+                    </a>
+                </div>
+            </nav>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="flex-1 p-8">
+            
+            <!-- Dashboard Section -->
+            <div id="dashboard-section" class="section active">
+                <h2 class="text-3xl font-bold text-gray-800 mb-8">Dashboard Overview</h2>
+                
+                <!-- Stats Grid -->
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+                    <div class="admin-card p-6 rounded-xl">
+                        <div class="flex items-center">
+                            <div class="p-3 bg-blue-100 rounded-full">
+                                <i class="fas fa-box text-blue-600 text-xl"></i>
+                            </div>
+                            <div class="ml-4">
+                                <h3 class="text-lg font-semibold text-gray-800">Total Products</h3>
+                                <p class="text-2xl font-bold text-blue-600" id="total-products">0</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="admin-card p-6 rounded-xl">
+                        <div class="flex items-center">
+                            <div class="p-3 bg-green-100 rounded-full">
+                                <i class="fas fa-shopping-cart text-green-600 text-xl"></i>
+                            </div>
+                            <div class="ml-4">
+                                <h3 class="text-lg font-semibold text-gray-800">Total Orders</h3>
+                                <p class="text-2xl font-bold text-green-600" id="total-orders">0</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="admin-card p-6 rounded-xl">
+                        <div class="flex items-center">
+                            <div class="p-3 bg-marigold bg-opacity-20 rounded-full">
+                                <i class="fas fa-rupee-sign text-marigold text-xl"></i>
+                            </div>
+                            <div class="ml-4">
+                                <h3 class="text-lg font-semibold text-gray-800">Total Revenue</h3>
+                                <p class="text-2xl font-bold text-marigold" id="total-revenue">₹0</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="admin-card p-6 rounded-xl">
+                        <div class="flex items-center">
+                            <div class="p-3 bg-purple-100 rounded-full">
+                                <i class="fas fa-star text-purple-600 text-xl"></i>
+                            </div>
+                            <div class="ml-4">
+                                <h3 class="text-lg font-semibold text-gray-800">Festival Items</h3>
+                                <p class="text-2xl font-bold text-purple-600" id="festival-items">0</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Recent Orders -->
+                <div class="admin-card p-6 rounded-xl mb-8">
+                    <h3 class="text-xl font-semibold text-gray-800 mb-4">Recent Orders</h3>
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-sm text-left">
+                            <thead class="text-xs text-gray-700 uppercase bg-gray-50">
+                                <tr>
+                                    <th class="px-6 py-3">Order ID</th>
+                                    <th class="px-6 py-3">Customer</th>
+                                    <th class="px-6 py-3">Amount</th>
+                                    <th class="px-6 py-3">Status</th>
+                                    <th class="px-6 py-3">Date</th>
+                                </tr>
+                            </thead>
+                            <tbody id="recent-orders">
+                                <tr class="bg-white border-b">
+                                    <td class="px-6 py-4 font-medium">BZR20241001</td>
+                                    <td class="px-6 py-4">John Doe</td>
+                                    <td class="px-6 py-4">₹1,299</td>
+                                    <td class="px-6 py-4">
+                                        <span class="bg-green-100 text-green-800 text-xs font-medium px-2.5 py-0.5 rounded">Confirmed</span>
+                                    </td>
+                                    <td class="px-6 py-4">2024-10-01</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Products Section -->
+            <div id="products-section" class="section hidden">
+                <div class="flex justify-between items-center mb-8">
+                    <h2 class="text-3xl font-bold text-gray-800">Product Management</h2>
+                    <button onclick="showAddProductModal()" class="bg-gradient-to-r from-marigold to-warm-orange text-white px-6 py-3 rounded-lg hover:shadow-lg transition-all">
+                        <i class="fas fa-plus mr-2"></i>Add New Product
+                    </button>
+                </div>
+
+                <!-- Products Table -->
+                <div class="admin-card p-6 rounded-xl">
+                    <div class="flex justify-between items-center mb-4">
+                        <h3 class="text-xl font-semibold text-gray-800">All Products</h3>
+                        <div class="flex space-x-2">
+                            <button onclick="exportProducts()" class="bg-teal text-white px-4 py-2 rounded-lg text-sm">
+                                <i class="fas fa-download mr-1"></i>Export CSV
+                            </button>
+                            <select class="border border-gray-300 rounded-lg px-3 py-2 text-sm">
+                                <option>All Categories</option>
+                                <option>Toys & Games</option>
+                                <option>Kids Clothing</option>
+                                <option>Festival Finds</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-sm text-left">
+                            <thead class="text-xs text-gray-700 uppercase bg-gray-50">
+                                <tr>
+                                    <th class="px-6 py-3">Product</th>
+                                    <th class="px-6 py-3">Category</th>
+                                    <th class="px-6 py-3">Supplier Price</th>
+                                    <th class="px-6 py-3">Margin</th>
+                                    <th class="px-6 py-3">Selling Price</th>
+                                    <th class="px-6 py-3">Stock</th>
+                                    <th class="px-6 py-3">Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="products-table">
+                                <!-- Sample Data -->
+                                <tr class="bg-white border-b">
+                                    <td class="px-6 py-4">
+                                        <div class="flex items-center">
+                                            <img src="https://images.unsplash.com/photo-1558618047-3c8c76ca7d13?w=50&h=50&fit=crop" 
+                                                 class="w-10 h-10 rounded object-cover mr-3">
+                                            <div>
+                                                <div class="font-medium">Wooden Puzzle Toy</div>
+                                                <div class="text-gray-500 text-xs">Age: 3-5 years</div>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td class="px-6 py-4">Toys & Games</td>
+                                    <td class="px-6 py-4">₹699</td>
+                                    <td class="px-6 py-4">₹200</td>
+                                    <td class="px-6 py-4 font-medium">₹899</td>
+                                    <td class="px-6 py-4">
+                                        <span class="bg-green-100 text-green-800 text-xs font-medium px-2.5 py-0.5 rounded">In Stock</span>
+                                    </td>
+                                    <td class="px-6 py-4">
+                                        <div class="flex space-x-2">
+                                            <button onclick="editProduct(1)" class="text-blue-600 hover:text-blue-800">
+                                                <i class="fas fa-edit"></i>
+                                            </button>
+                                            <button onclick="deleteProduct(1)" class="text-red-600 hover:text-red-800">
+                                                <i class="fas fa-trash"></i>
+                                            </button>
+                                        </div>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Orders Section -->
+            <div id="orders-section" class="section hidden">
+                <div class="flex justify-between items-center mb-8">
+                    <h2 class="text-3xl font-bold text-gray-800">Order Management</h2>
+                    <button onclick="exportOrders()" class="bg-teal text-white px-6 py-3 rounded-lg">
+                        <i class="fas fa-download mr-2"></i>Export Orders
+                    </button>
+                </div>
+
+                <!-- Orders Table -->
+                <div class="admin-card p-6 rounded-xl">
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-sm text-left">
+                            <thead class="text-xs text-gray-700 uppercase bg-gray-50">
+                                <tr>
+                                    <th class="px-6 py-3">Order ID</th>
+                                    <th class="px-6 py-3">Customer Details</th>
+                                    <th class="px-6 py-3">Products</th>
+                                    <th class="px-6 py-3">Total</th>
+                                    <th class="px-6 py-3">Status</th>
+                                    <th class="px-6 py-3">WhatsApp</th>
+                                    <th class="px-6 py-3">Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="orders-table">
+                                <!-- Sample Data -->
+                                <tr class="bg-white border-b">
+                                    <td class="px-6 py-4 font-medium">BZR20241001</td>
+                                    <td class="px-6 py-4">
+                                        <div>
+                                            <div class="font-medium">John Doe</div>
+                                            <div class="text-gray-500 text-xs">+91 98765 43210</div>
+                                            <div class="text-gray-500 text-xs">Delhi</div>
+                                        </div>
+                                    </td>
+                                    <td class="px-6 py-4">
+                                        <div class="text-xs">
+                                            Wooden Puzzle Toy × 1<br>
+                                            Festival Hamper × 1
+                                        </div>
+                                    </td>
+                                    <td class="px-6 py-4 font-medium">₹2,298</td>
+                                    <td class="px-6 py-4">
+                                        <select class="text-xs border rounded px-2 py-1">
+                                            <option>Pending</option>
+                                            <option selected>Confirmed</option>
+                                            <option>Processing</option>
+                                            <option>Shipped</option>
+                                            <option>Delivered</option>
+                                        </select>
+                                    </td>
+                                    <td class="px-6 py-4">
+                                        <a href="https://wa.me/919876543210" target="_blank" class="text-green-600 hover:text-green-800">
+                                            <i class="fab fa-whatsapp"></i>
+                                        </a>
+                                    </td>
+                                    <td class="px-6 py-4">
+                                        <div class="flex space-x-2">
+                                            <button class="text-blue-600 hover:text-blue-800 text-xs">
+                                                <i class="fas fa-eye"></i>
+                                            </button>
+                                            <button class="text-green-600 hover:text-green-800 text-xs">
+                                                <i class="fas fa-check"></i>
+                                            </button>
+                                        </div>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+        </main>
+    </div>
+
+    <!-- Add Product Modal -->
+    <div id="add-product-modal" class="fixed inset-0 bg-black bg-opacity-50 hidden z-50">
+        <div class="flex items-center justify-center min-h-screen p-4">
+            <div class="bg-white rounded-xl max-w-2xl w-full max-h-[90vh] overflow-y-auto">
+                <div class="p-6">
+                    <div class="flex justify-between items-center mb-6">
+                        <h3 class="text-2xl font-bold text-gray-800">Add New Product</h3>
+                        <button onclick="hideAddProductModal()" class="text-gray-500 hover:text-gray-700">
+                            <i class="fas fa-times text-xl"></i>
+                        </button>
+                    </div>
+
+                    <form id="add-product-form" class="space-y-4">
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-1">Product Title</label>
+                                <input type="text" name="title" required class="w-full border border-gray-300 rounded-lg px-3 py-2">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-1">Category</label>
+                                <select name="category" required class="w-full border border-gray-300 rounded-lg px-3 py-2">
+                                    <option value="">Select Category</option>
+                                    <option value="toys-games">Toys & Games</option>
+                                    <option value="kids-clothing">Kids Clothing</option>
+                                    <option value="gifts-party">Gifts & Party</option>
+                                    <option value="festival-finds">Festival Finds</option>
+                                    <option value="nursery-baby">Nursery & Baby</option>
+                                    <option value="school-supplies">School Supplies</option>
+                                    <option value="educational">Educational</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-1">Description</label>
+                            <textarea name="description" rows="3" class="w-full border border-gray-300 rounded-lg px-3 py-2"></textarea>
+                        </div>
+
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-1">Supplier Price (₹)</label>
+                                <input type="number" name="supplier_price" required class="w-full border border-gray-300 rounded-lg px-3 py-2" oninput="calculateSellingPrice()">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-1">Margin (₹)</label>
+                                <input type="number" name="margin" value="100" required class="w-full border border-gray-300 rounded-lg px-3 py-2" oninput="calculateSellingPrice()">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-1">Selling Price (₹)</label>
+                                <input type="number" name="selling_price" readonly class="w-full border border-gray-300 rounded-lg px-3 py-2 bg-gray-100">
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-1">Age Range</label>
+                                <select name="age_range" class="w-full border border-gray-300 rounded-lg px-3 py-2">
+                                    <option value="">Select Age Range</option>
+                                    <option value="0-2">0-2 years</option>
+                                    <option value="3-5">3-5 years</option>
+                                    <option value="6-8">6-8 years</option>
+                                    <option value="9-12">9-12 years</option>
+                                    <option value="13+">13+ years</option>
+                                    <option value="all">All Ages</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-1">Brand</label>
+                                <input type="text" name="brand" class="w-full border border-gray-300 rounded-lg px-3 py-2">
+                            </div>
+                        </div>
+
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-1">Supplier Link</label>
+                            <input type="url" name="supplier_link" class="w-full border border-gray-300 rounded-lg px-3 py-2" placeholder="https://supplier-website.com/product">
+                        </div>
+
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-1">Product Image</label>
+                            <input type="file" name="image" accept="image/*" class="w-full border border-gray-300 rounded-lg px-3 py-2">
+                        </div>
+
+                        <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+                            <label class="flex items-center">
+                                <input type="checkbox" name="is_featured" class="mr-2">
+                                <span class="text-sm">Featured</span>
+                            </label>
+                            <label class="flex items-center">
+                                <input type="checkbox" name="is_bestseller" class="mr-2">
+                                <span class="text-sm">Bestseller</span>
+                            </label>
+                            <label class="flex items-center">
+                                <input type="checkbox" name="is_new" class="mr-2">
+                                <span class="text-sm">New</span>
+                            </label>
+                            <label class="flex items-center">
+                                <input type="checkbox" name="is_festive_special" class="mr-2">
+                                <span class="text-sm">Festive Special</span>
+                            </label>
+                        </div>
+
+                        <div class="flex justify-end space-x-4 pt-6">
+                            <button type="button" onclick="hideAddProductModal()" class="px-6 py-2 border border-gray-300 rounded-lg text-gray-700 hover:bg-gray-50">
+                                Cancel
+                            </button>
+                            <button type="submit" class="px-6 py-2 bg-gradient-to-r from-marigold to-warm-orange text-white rounded-lg hover:shadow-lg">
+                                Add Product
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Navigation
+        document.querySelectorAll('.nav-item').forEach(item => {
+            item.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                // Remove active class from all nav items
+                document.querySelectorAll('.nav-item').forEach(nav => {
+                    nav.classList.remove('sidebar-active');
+                    nav.classList.add('text-gray-600', 'hover:bg-marigold', 'hover:text-white');
+                });
+                
+                // Add active class to clicked item
+                this.classList.add('sidebar-active');
+                this.classList.remove('text-gray-600', 'hover:bg-marigold', 'hover:text-white');
+                
+                // Hide all sections
+                document.querySelectorAll('.section').forEach(section => {
+                    section.classList.add('hidden');
+                });
+                
+                // Show corresponding section
+                const sectionName = this.getAttribute('href').substring(1) + '-section';
+                const section = document.getElementById(sectionName);
+                if (section) {
+                    section.classList.remove('hidden');
+                }
+            });
+        });
+
+        // Modal functions
+        function showAddProductModal() {
+            document.getElementById('add-product-modal').classList.remove('hidden');
+        }
+
+        function hideAddProductModal() {
+            document.getElementById('add-product-modal').classList.add('hidden');
+        }
+
+        // Calculate selling price
+        function calculateSellingPrice() {
+            const supplierPrice = parseFloat(document.querySelector('input[name="supplier_price"]').value) || 0;
+            const margin = parseFloat(document.querySelector('input[name="margin"]').value) || 0;
+            const sellingPrice = supplierPrice + margin;
+            document.querySelector('input[name="selling_price"]').value = sellingPrice;
+        }
+
+        // Export functions
+        function exportProducts() {
+            alert('Exporting products to CSV...');
+        }
+
+        function exportOrders() {
+            alert('Exporting orders to CSV...');
+        }
+
+        function editProduct(id) {
+            alert('Edit product ' + id);
+        }
+
+        function deleteProduct(id) {
+            if (confirm('Are you sure you want to delete this product?')) {
+                alert('Product ' + id + ' deleted');
+            }
+        }
+
+        // Form submission
+        document.getElementById('add-product-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('Product added successfully!');
+            hideAddProductModal();
+        });
+
+        // Load dashboard stats
+        document.addEventListener('DOMContentLoaded', function() {
+            // Simulate loading stats
+            document.getElementById('total-products').textContent = '48';
+            document.getElementById('total-orders').textContent = '23';
+            document.getElementById('total-revenue').textContent = '₹45,670';
+            document.getElementById('festival-items').textContent = '12';
+        });
+    </script>
+</body>
+</html>

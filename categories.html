@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Categories - BazaaaaaarOne</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/styles.css">
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'marigold': '#FF8C42',
+                        'deep-red': '#C5282F',
+                        'teal': '#20B2AA',
+                        'gold': '#FFD700',
+                        'warm-orange': '#FF6B35',
+                        'cream': '#FFF8E7'
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar fixed top-0 w-full z-50 bg-white/95 backdrop-blur-lg border-b border-marigold/10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <div class="flex items-center">
+                    <a href="index.html" class="flex items-center space-x-2">
+                        <div class="w-10 h-10 bg-gradient-to-r from-marigold to-warm-orange rounded-full flex items-center justify-center">
+                            <i class="fas fa-store text-white text-lg"></i>
+                        </div>
+                        <span class="text-xl font-bold bg-gradient-to-r from-marigold to-deep-red bg-clip-text text-transparent">
+                            BazaaaaaarOne
+                        </span>
+                    </a>
+                </div>
+
+                <div class="hidden md:flex items-center space-x-8">
+                    <a href="index.html" class="nav-link">Home</a>
+                    <a href="categories.html" class="nav-link text-marigold font-semibold">Categories</a>
+                    <a href="festival-finds.html" class="nav-link">Festival Finds</a>
+                    <a href="deals.html" class="nav-link">Deals</a>
+                    <a href="contact.html" class="nav-link">Contact</a>
+                </div>
+
+                <div class="flex items-center space-x-4">
+                    <button class="cart-toggle relative p-2 hover:text-marigold transition-colors">
+                        <i class="fas fa-shopping-cart text-lg"></i>
+                        <span class="cart-count absolute -top-1 -right-1 bg-red-500 text-white text-xs rounded-full w-5 h-5 flex items-center justify-center">0</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Page Header -->
+    <section class="pt-24 pb-12 bg-gradient-to-r from-marigold to-warm-orange">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center text-white">
+            <h1 class="text-4xl md:text-5xl font-bold mb-4">All Categories</h1>
+            <p class="text-xl opacity-90">Discover our complete range of products</p>
+        </div>
+    </section>
+
+    <!-- Filters -->
+    <section class="py-8 bg-white border-b">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-wrap gap-4 items-center justify-between">
+                <div class="flex flex-wrap gap-4 items-center">
+                    <div class="age-filter-buttons flex gap-2">
+                        <button class="age-filter-btn btn btn-secondary active" data-age="all">All Ages</button>
+                        <button class="age-filter-btn btn btn-secondary" data-age="0-2">0-2 years</button>
+                        <button class="age-filter-btn btn btn-secondary" data-age="3-5">3-5 years</button>
+                        <button class="age-filter-btn btn btn-secondary" data-age="6-8">6-8 years</button>
+                        <button class="age-filter-btn btn btn-secondary" data-age="9-12">9-12 years</button>
+                        <button class="age-filter-btn btn btn-secondary" data-age="13+">13+ years</button>
+                    </div>
+                </div>
+                
+                <div class="flex gap-4 items-center">
+                    <select class="price-filter border border-gray-300 rounded-lg px-3 py-2">
+                        <option value="all">All Prices</option>
+                        <option value="0-500">Under ₹500</option>
+                        <option value="500-1000">₹500 - ₹1000</option>
+                        <option value="1000-2000">₹1000 - ₹2000</option>
+                        <option value="2000">Above ₹2000</option>
+                    </select>
+                    
+                    <select class="category-filter border border-gray-300 rounded-lg px-3 py-2">
+                        <option value="all">All Categories</option>
+                        <option value="toys">Toys & Games</option>
+                        <option value="clothing">Kids Clothing</option>
+                        <option value="gifts">Gifts & Party</option>
+                        <option value="festival">Festival Finds</option>
+                        <option value="nursery">Nursery & Baby</option>
+                        <option value="school">School Supplies</option>
+                        <option value="educational">Educational</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Products Grid -->
+    <section class="py-16 bg-cream">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6" id="products-grid">
+                
+                <!-- Sample Products -->
+                <div class="product-card relative" data-product-id="1" data-category="toys" data-age-range="3-5">
+                    <div class="product-badge badge-new">New</div>
+                    <img src="https://images.unsplash.com/photo-1558618047-3c8c76ca7d13?w=300&h=300&fit=crop" 
+                         alt="Wooden Puzzle Toy" 
+                         class="product-image w-full h-48 object-cover">
+                    <div class="p-4">
+                        <h3 class="product-title font-semibold text-gray-800 mb-2">Wooden Puzzle Toy</h3>
+                        <p class="text-sm text-gray-600 mb-3">Educational wooden puzzle for kids</p>
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="product-price text-lg font-bold text-marigold" data-price="899">₹899</span>
+                            <div class="flex text-yellow-400">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                            </div>
+                        </div>
+                        <div class="flex gap-2">
+                            <button class="add-to-cart flex-1 btn bg-gray-100 text-gray-700 hover:bg-gray-200 text-sm">
+                                <i class="fas fa-shopping-cart"></i>
+                                Add to Cart
+                            </button>
+                            <button class="whatsapp-order btn btn-whatsapp text-sm">
+                                <i class="fab fa-whatsapp"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="product-card relative" data-product-id="2" data-category="clothing" data-age-range="6-8">
+                    <div class="product-badge badge-bestseller">Bestseller</div>
+                    <img src="https://images.unsplash.com/photo-1503944168095-05bf4c8a0bdb?w=300&h=300&fit=crop" 
+                         alt="Kids Cotton T-Shirt" 
+                         class="product-image w-full h-48 object-cover">
+                    <div class="p-4">
+                        <h3 class="product-title font-semibold text-gray-800 mb-2">Kids Cotton T-Shirt</h3>
+                        <p class="text-sm text-gray-600 mb-3">Soft cotton t-shirt for comfortable wear</p>
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="product-price text-lg font-bold text-marigold" data-price="599">₹599</span>
+                            <div class="flex text-yellow-400">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="far fa-star"></i>
+                            </div>
+                        </div>
+                        <div class="flex gap-2">
+                            <button class="add-to-cart flex-1 btn bg-gray-100 text-gray-700 hover:bg-gray-200 text-sm">
+                                <i class="fas fa-shopping-cart"></i>
+                                Add to Cart
+                            </button>
+                            <button class="whatsapp-order btn btn-whatsapp text-sm">
+                                <i class="fab fa-whatsapp"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="product-card relative" data-product-id="3" data-category="festival" data-age-range="all">
+                    <div class="product-badge badge-festive">Festive Special</div>
+                    <img src="https://images.unsplash.com/photo-1578662996442-48f60103fc96?w=300&h=300&fit=crop" 
+                         alt="Diwali Gift Hamper" 
+                         class="product-image w-full h-48 object-cover">
+                    <div class="p-4">
+                        <h3 class="product-title font-semibold text-gray-800 mb-2">Diwali Gift Hamper</h3>
+                        <p class="text-sm text-gray-600 mb-3">Complete festive gift box</p>
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="product-price text-lg font-bold text-marigold" data-price="1599">₹1,599</span>
+                            <div class="flex text-yellow-400">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                            </div>
+                        </div>
+                        <div class="flex gap-2">
+                            <button class="add-to-cart flex-1 btn bg-gray-100 text-gray-700 hover:bg-gray-200 text-sm">
+                                <i class="fas fa-shopping-cart"></i>
+                                Add to Cart
+                            </button>
+                            <button class="whatsapp-order btn btn-whatsapp text-sm">
+                                <i class="fab fa-whatsapp"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="product-card relative" data-product-id="4" data-category="gifts" data-age-range="all">
+                    <div class="product-badge badge-new">New</div>
+                    <img src="https://images.unsplash.com/photo-1513475382585-d06e58bcb0e0?w=300&h=300&fit=crop" 
+                         alt="Birthday Party Kit" 
+                         class="product-image w-full h-48 object-cover">
+                    <div class="p-4">
+                        <h3 class="product-title font-semibold text-gray-800 mb-2">Birthday Party Kit</h3>
+                        <p class="text-sm text-gray-600 mb-3">Complete party supplies set</p>
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="product-price text-lg font-bold text-marigold" data-price="799">₹799</span>
+                            <div class="flex text-yellow-400">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="far fa-star"></i>
+                            </div>
+                        </div>
+                        <div class="flex gap-2">
+                            <button class="add-to-cart flex-1 btn bg-gray-100 text-gray-700 hover:bg-gray-200 text-sm">
+                                <i class="fas fa-shopping-cart"></i>
+                                Add to Cart
+                            </button>
+                            <button class="whatsapp-order btn btn-whatsapp text-sm">
+                                <i class="fab fa-whatsapp"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Load More Button -->
+            <div class="text-center mt-12">
+                <button class="btn btn-primary text-lg px-8 py-3">
+                    Load More Products
+                    <i class="fas fa-arrow-down ml-2"></i>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- WhatsApp Floating Button -->
+    <a href="https://wa.me/916202815368" class="whatsapp-float" target="_blank">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <!-- JavaScript -->
+    <script src="js/main.js"></script>
+</body>
+</html>

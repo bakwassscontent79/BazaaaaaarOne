@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Debug Test Page</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-100 p-8">
+    <div class="max-w-2xl mx-auto">
+        <h1 class="text-3xl font-bold mb-8">Debug Test Page</h1>
+        
+        <!-- Search Test -->
+        <div class="bg-white p-6 rounded-lg shadow mb-6">
+            <h2 class="text-xl font-semibold mb-4">Search Test</h2>
+            <input type="text" id="search-input" placeholder="Type to search..." 
+                   class="w-full px-4 py-2 border rounded-lg">
+            <div id="search-result" class="mt-2 text-gray-600"></div>
+        </div>
+        
+        <!-- Cart Test -->
+        <div class="bg-white p-6 rounded-lg shadow mb-6">
+            <h2 class="text-xl font-semibold mb-4">Cart Test</h2>
+            <button id="cart-btn" class="bg-blue-500 text-white px-4 py-2 rounded hover:bg-blue-600">
+                Open Cart <span id="cart-count" class="bg-red-500 px-2 py-1 rounded-full text-xs ml-2">0</span>
+            </button>
+        </div>
+        
+        <!-- Load More Test -->
+        <div class="bg-white p-6 rounded-lg shadow">
+            <h2 class="text-xl font-semibold mb-4">Load More Test</h2>
+            <div id="products-container" class="space-y-2 mb-4">
+                <div class="product-card p-2 bg-gray-100 rounded">Product 1</div>
+                <div class="product-card p-2 bg-gray-100 rounded">Product 2</div>
+                <div class="product-card p-2 bg-gray-100 rounded">Product 3</div>
+            </div>
+            <button id="load-more-products" class="bg-green-500 text-white px-4 py-2 rounded hover:bg-green-600">
+                Load More Products
+            </button>
+        </div>
+    </div>
+
+    <!-- Load Scripts -->
+    <script src="js/cart.js"></script>
+    <script src="js/main.js"></script>
+    <script src="js/products.js"></script>
+    
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            console.log('=== DEBUG PAGE LOADED ===');
+            
+            // Test search functionality
+            const searchInput = document.getElementById('search-input');
+            const searchResult = document.getElementById('search-result');
+            
+            if (searchInput) {
+                console.log('✓ Search input found');
+                searchInput.addEventListener('input', function(e) {
+                    console.log('Search input detected:', e.target.value);
+                    searchResult.textContent = `Searching for: "${e.target.value}"`;
+                });
+            } else {
+                console.error('✗ Search input not found');
+            }
+            
+            // Test cart functionality
+            const cartBtn = document.getElementById('cart-btn');
+            if (cartBtn) {
+                console.log('✓ Cart button found');
+                cartBtn.addEventListener('click', function(e) {
+                    console.log('Cart button clicked');
+                    if (window.cartModal) {
+                        console.log('Opening cart modal');
+                        window.cartModal.open();
+                    } else {
+                        console.log('Cart modal not available, creating new one');
+                        if (typeof CartModal !== 'undefined') {
+                            window.cartModal = new CartModal();
+                            window.cartModal.open();
+                        } else {
+                            alert('Cart functionality not loaded');
+                        }
+                    }
+                });
+            } else {
+                console.error('✗ Cart button not found');
+            }
+            
+            // Test load more functionality
+            const loadMoreBtn = document.getElementById('load-more-products');
+            const productsContainer = document.getElementById('products-container');
+            
+            if (loadMoreBtn) {
+                console.log('✓ Load more button found');
+                loadMoreBtn.addEventListener('click', function(e) {
+                    console.log('Load more button clicked');
+                    const newProduct = document.createElement('div');
+                    newProduct.className = 'product-card p-2 bg-gray-100 rounded';
+                    newProduct.textContent = `Product ${productsContainer.children.length + 1}`;
+                    productsContainer.appendChild(newProduct);
+                });
+            } else {
+                console.error('✗ Load more button not found');
+            }
+            
+            // Check if classes are available
+            console.log('CartModal available:', typeof CartModal !== 'undefined');
+            console.log('BazaaaaaarOne available:', typeof BazaaaaaarOne !== 'undefined');
+            console.log('ProductCatalog available:', typeof ProductCatalog !== 'undefined');
+            
+            // Initialize classes if available
+            if (typeof BazaaaaaarOne !== 'undefined') {
+                console.log('Initializing BazaaaaaarOne...');
+                window.bazaarApp = new BazaaaaaarOne();
+            }
+            
+            if (typeof CartModal !== 'undefined' && !window.cartModal) {
+                console.log('Initializing CartModal...');
+                window.cartModal = new CartModal();
+            }
+        });
+    </script>
+</body>
+</html>

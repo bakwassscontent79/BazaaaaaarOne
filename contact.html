@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us - BazaaaaaarOne</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/styles.css">
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'marigold': '#FF8C42',
+                        'deep-red': '#C5282F',
+                        'teal': '#20B2AA',
+                        'gold': '#FFD700',
+                        'warm-orange': '#FF6B35',
+                        'cream': '#FFF8E7'
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar fixed top-0 w-full z-50 bg-white/95 backdrop-blur-lg border-b border-marigold/10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <div class="flex items-center">
+                    <a href="index.html" class="flex items-center space-x-2">
+                        <div class="w-10 h-10 bg-gradient-to-r from-marigold to-warm-orange rounded-full flex items-center justify-center">
+                            <i class="fas fa-store text-white text-lg"></i>
+                        </div>
+                        <span class="text-xl font-bold bg-gradient-to-r from-marigold to-deep-red bg-clip-text text-transparent">
+                            BazaaaaaarOne
+                        </span>
+                    </a>
+                </div>
+
+                <div class="hidden md:flex items-center space-x-8">
+                    <a href="index.html" class="nav-link">Home</a>
+                    <a href="categories.html" class="nav-link">Categories</a>
+                    <a href="festival-finds.html" class="nav-link">Festival Finds</a>
+                    <a href="deals.html" class="nav-link">Deals</a>
+                    <a href="contact.html" class="nav-link text-marigold font-semibold">Contact</a>
+                </div>
+
+                <div class="flex items-center space-x-4">
+                    <button class="cart-toggle relative p-2 hover:text-marigold transition-colors">
+                        <i class="fas fa-shopping-cart text-lg"></i>
+                        <span class="cart-count absolute -top-1 -right-1 bg-red-500 text-white text-xs rounded-full w-5 h-5 flex items-center justify-center">0</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Contact Hero -->
+    <section class="pt-24 pb-16 bg-gradient-to-r from-marigold to-warm-orange">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center text-white">
+            <h1 class="text-4xl md:text-5xl font-bold mb-6">Get in Touch</h1>
+            <p class="text-xl opacity-90 max-w-2xl mx-auto">
+                We're here to help you celebrate every special moment. 
+                Reach out to us for any questions or assistance!
+            </p>
+        </div>
+    </section>
+
+    <!-- Contact Methods -->
+    <section class="py-16 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid md:grid-cols-3 gap-8 mb-16">
+                
+                <!-- WhatsApp -->
+                <div class="text-center">
+                    <div class="w-20 h-20 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-6">
+                        <i class="fab fa-whatsapp text-green-600 text-3xl"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold text-gray-800 mb-4">WhatsApp Orders</h3>
+                    <p class="text-gray-600 mb-6">Quick and easy ordering through WhatsApp</p>
+                    <<a href="https://wa.me/916202815368?text=Hi! I have a question about your products"
+                       class="btn btn-whatsapp" target="_blank">
+                        <i class="fab fa-whatsapp"></i>
+                        Chat on WhatsApp
+                    </a>
+                </div>
+
+                <!-- Phone -->
+                <div class="text-center">
+                    <div class="w-20 h-20 bg-blue-100 rounded-full flex items-center justify-center mx-auto mb-6">
+                        <i class="fas fa-phone text-blue-600 text-3xl"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold text-gray-800 mb-4">Phone Support</h3>
+                    <p class="text-gray-600 mb-6">Speak directly with our customer service team</p>
+                    <a href="tel:+916202815368" class="btn btn-primary">
+                        <i class="fas fa-phone"></i>
+                        Call Now
+                    </a>
+                </div>
+
+                <!-- Email -->
+                <div class="text-center">
+                    <div class="w-20 h-20 bg-marigold bg-opacity-20 rounded-full flex items-center justify-center mx-auto mb-6">
+                        <i class="fas fa-envelope text-marigold text-3xl"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold text-gray-800 mb-4">Email Support</h3>
+                    <p class="text-gray-600 mb-6">Send us your queries and we'll respond quickly</p>
+                    <a href="mailto:prashataniket025@gmail.com" class="btn btn-secondary">
+                        <i class="fas fa-envelope"></i>
+                        Send Email
+                    </a>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Quick Contact Form -->
+    <section class="py-16 bg-cream">
+        <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="glass-card-light p-8 rounded-2xl">
+                <h2 class="text-3xl font-bold text-gray-800 text-center mb-8">Send us a Message</h2>
+                
+                <form class="space-y-6">
+                    <div class="grid md:grid-cols-2 gap-6">
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Name</label>
+                            <input type="text" required class="w-full border border-gray-300 rounded-lg px-4 py-3 focus:ring-2 focus:ring-marigold focus:border-transparent">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Phone</label>
+                            <input type="tel" required class="w-full border border-gray-300 rounded-lg px-4 py-3 focus:ring-2 focus:ring-marigold focus:border-transparent">
+                        </div>
+                    </div>
+                    
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Email</label>
+                        <input type="email" required class="w-full border border-gray-300 rounded-lg px-4 py-3 focus:ring-2 focus:ring-marigold focus:border-transparent">
+                    </div>
+                    
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Subject</label>
+                        <select class="w-full border border-gray-300 rounded-lg px-4 py-3 focus:ring-2 focus:ring-marigold focus:border-transparent">
+                            <option>Product Inquiry</option>
+                            <option>Order Support</option>
+                            <option>Festival Collection</option>
+                            <option>Bulk Orders</option>
+                            <option>General Question</option>
+                        </select>
+                    </div>
+                    
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Message</label>
+                        <textarea rows="5" required class="w-full border border-gray-300 rounded-lg px-4 py-3 focus:ring-2 focus:ring-marigold focus:border-transparent" placeholder="Tell us how we can help you..."></textarea>
+                    </div>
+                    
+                    <div class="text-center">
+                        <button type="submit" class="btn btn-primary text-lg px-8 py-3">
+                            <i class="fas fa-paper-plane mr-2"></i>
+                            Send Message
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Business Info -->
+    <section class="py-16 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid md:grid-cols-2 gap-12 items-center">
+                
+                <div>
+                    <h2 class="text-3xl font-bold text-gray-800 mb-6">Visit Our Store</h2>
+                    <div class="space-y-4">
+                        <div class="flex items-center">
+                            <i class="fas fa-map-marker-alt text-marigold text-xl mr-4"></i>
+                            <div>
+                                <p class="font-semibold">Location</p>
+                                <p class="text-gray-600">Delhi/NCR, India</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-center">
+                            <i class="fas fa-clock text-marigold text-xl mr-4"></i>
+                            <div>
+                                <p class="font-semibold">Business Hours</p>
+                                <p class="text-gray-600">Mon-Sat: 10:00 AM - 8:00 PM<br>Sunday: 11:00 AM - 6:00 PM</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-center">
+                            <i class="fas fa-shipping-fast text-marigold text-xl mr-4"></i>
+                            <div>
+                                <p class="font-semibold">Delivery</p>
+                                <p class="text-gray-600">Same day delivery in Delhi/NCR<br>Free delivery above ₹499</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="glass-card p-8 rounded-2xl">
+                    <h3 class="text-2xl font-bold text-gray-800 mb-6 text-center">Why Choose BazaaaaaarOne?</h3>
+                    <div class="space-y-4">
+                        <div class="flex items-center">
+                            <i class="fas fa-check-circle text-green-600 text-lg mr-3"></i>
+                            <span>Quality products from trusted suppliers</span>
+                        </div>
+                        <div class="flex items-center">
+                            <i class="fas fa-check-circle text-green-600 text-lg mr-3"></i>
+                            <span>Competitive pricing with transparent margins</span>
+                        </div>
+                        <div class="flex items-center">
+                            <i class="fas fa-check-circle text-green-600 text-lg mr-3"></i>
+                            <span>Quick WhatsApp ordering and support</span>
+                        </div>
+                        <div class="flex items-center">
+                            <i class="fas fa-check-circle text-green-600 text-lg mr-3"></i>
+                            <span>Special focus on festival celebrations</span>
+                        </div>
+                        <div class="flex items-center">
+                            <i class="fas fa-check-circle text-green-600 text-lg mr-3"></i>
+                            <span>Cash on delivery available</span>
+                        </div>
+                    </div>
+                </div>
+                
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section class="py-16 bg-gray-50">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            <h2 class="text-3xl font-bold text-gray-800 text-center mb-12">Frequently Asked Questions</h2>
+            
+            <div class="space-y-4">
+                <div class="bg-white rounded-lg p-6 shadow-sm">
+                    <h3 class="font-semibold text-gray-800 mb-2">How do I place an order?</h3>
+                    <p class="text-gray-600">You can place an order directly through WhatsApp by clicking the WhatsApp button on any product. Our team will confirm your order and provide delivery details.</p>
+                </div>
+                
+                <div class="bg-white rounded-lg p-6 shadow-sm">
+                    <h3 class="font-semibold text-gray-800 mb-2">Do you offer cash on delivery?</h3>
+                    <p class="text-gray-600">Yes! We offer cash on delivery (COD) for all orders within Delhi/NCR. You can also pay via UPI or other digital payment methods.</p>
+                </div>
+                
+                <div class="bg-white rounded-lg p-6 shadow-sm">
+                    <h3 class="font-semibold text-gray-800 mb-2">What is your delivery timeframe?</h3>
+                    <p class="text-gray-600">We offer same-day delivery within Delhi/NCR for orders placed before 3 PM. For other areas, delivery typically takes 2-3 business days.</p>
+                </div>
+                
+                <div class="bg-white rounded-lg p-6 shadow-sm">
+                    <h3 class="font-semibold text-gray-800 mb-2">Do you have a return policy?</h3>
+                    <p class="text-gray-600">Yes, we have a 7-day return policy for defective or damaged items. Please contact us on WhatsApp for any return requests.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+            <div class="grid md:grid-cols-4 gap-8">
+                <div>
+                    <div class="flex items-center space-x-2 mb-6">
+                        <div class="w-8 h-8 bg-gradient-to-r from-marigold to-warm-orange rounded-full flex items-center justify-center">
+                            <i class="fas fa-store text-white"></i>
+                        </div>
+                        <span class="text-xl font-bold">BazaaaaaarOne</span>
+                    </div>
+                    <p class="text-gray-400 mb-4">
+                        Your trusted partner for all celebrations. 
+                        Spreading joy across Delhi/NCR.
+                    </p>
+                </div>
+
+                <div>
+                    <h3 class="text-lg font-semibold mb-6">Quick Links</h3>
+                    <ul class="space-y-3">
+                        <li><a href="index.html" class="text-gray-400 hover:text-white">Home</a></li>
+                        <li><a href="categories.html" class="text-gray-400 hover:text-white">Categories</a></li>
+                        <li><a href="festival-finds.html" class="text-gray-400 hover:text-white">Festival Finds</a></li>
+                        <li><a href="deals.html" class="text-gray-400 hover:text-white">Deals</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h3 class="text-lg font-semibold mb-6">Connect With Us</h3>
+                    <div class="space-y-4">
+                        <a href="https://instagram.com/anikettt.tsx" target="_blank" class="flex items-center text-gray-400 hover:text-pink-400 transition-colors">
+                            <i class="fab fa-instagram text-2xl mr-3"></i>
+                            <span>@anikettt.tsx</span>
+                        </a>
+                        <a href="mailto:prashataniket025@gmail.com" class="flex items-center text-gray-400 hover:text-blue-400 transition-colors">
+                            <i class="fas fa-envelope text-xl mr-3"></i>
+                            <span>prashataniket025@gmail.com</span>
+                        </a>
+                        <a href="tel:+916202815368" class="flex items-center text-gray-400 hover:text-green-400 transition-colors">
+                            <i class="fas fa-phone text-xl mr-3"></i>
+                            <span>+91 62028 15368</span>
+                        </a>
+                        <a href="https://wa.me/916202815368" target="_blank" class="flex items-center text-gray-400 hover:text-green-400 transition-colors">
+                            <i class="fab fa-whatsapp text-2xl mr-3"></i>
+                            <span>WhatsApp Orders</span>
+                        </a>
+                    </div>
+                </div>
+
+                <div>
+                    <h3 class="text-lg font-semibold mb-6">Contact</h3>
+                    <div class="space-y-3">
+                        <div class="flex items-center">
+                            <i class="fab fa-whatsapp text-green-400 mr-3"></i>
+                            <span class="text-gray-400">+91 62028 15368</span>
+                        </div>
+                        <div class="flex items-center">
+                            <i class="fas fa-envelope text-marigold mr-3"></i>
+                            <span class="text-gray-400">prashataniket025@gmail.com</span>
+                        </div>
+                        <div class="mt-6">
+                            <a href="https://wa.me/916202815368" class="btn btn-whatsapp w-full justify-center">
+                                <i class="fab fa-whatsapp"></i>
+                                Order Now
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- WhatsApp Floating Button -->
+    <a href="https://wa.me/916202815368" class="whatsapp-float" target="_blank">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <!-- JavaScript -->
+    <script src="js/main.js"></script>
+</body>
+</html>

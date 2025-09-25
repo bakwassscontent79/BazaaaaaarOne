@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Deals & New Arrivals - BazaaaaaarOne</title>
+    <meta name="description" content="Amazing deals and new arrivals at BazaaaaaarOne. Get up to 50% off on toys, gifts, designer clothing and festival items. Free delivery above ₹499.">
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="assets/favicon.ico">
+    
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    
+    <!-- TailwindCSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/styles.css">
+    
+    <!-- TailwindCSS Config -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        marigold: '#FF8C42',
+                        'deep-red': '#C5282F',
+                        teal: '#20B2AA',
+                        gold: '#FFD700',
+                        cream: '#FFF8E7'
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <!-- Logo -->
+                <div class="logo-container">
+                    <a href="index.html" class="flex items-center space-x-2">
+                        <div class="text-2xl">🎁</div>
+                        <span class="text-xl font-bold bg-gradient-to-r from-marigold to-deep-red bg-clip-text text-transparent">
+                            BazaaaaaarOne
+                        </span>
+                    </a>
+                </div>
+
+                <!-- Desktop Navigation -->
+                <div class="hidden md:flex items-center space-x-8">
+                    <a href="index.html" class="nav-link">Home</a>
+                    <a href="categories.html" class="nav-link">Categories</a>
+                    <a href="festival-finds.html" class="nav-link">Festival Finds</a>
+                    <a href="deals.html" class="nav-link active">Deals</a>
+                    <a href="contact.html" class="nav-link">Contact</a>
+                </div>
+
+                <!-- Cart and Mobile Menu -->
+                <div class="flex items-center space-x-4">
+                    <button class="p-2 hover:text-marigold transition-colors" onclick="toggleSearch()">
+                        <i class="fas fa-search"></i>
+                    </button>
+                    
+                    <button class="cart-toggle relative p-2 hover:text-marigold transition-colors">
+                        <i class="fas fa-shopping-cart text-lg"></i>
+                        <span class="cart-count absolute -top-1 -right-1 bg-red-500 text-white text-xs rounded-full w-5 h-5 flex items-center justify-center">0</span>
+                    </button>
+                    
+                    <button class="md:hidden p-2" onclick="toggleMobileMenu()">
+                        <i class="fas fa-bars"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero-banner py-20 bg-gradient-to-r from-deep-red via-marigold to-gold">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center text-white">
+                <h1 class="text-4xl md:text-6xl font-bold mb-6">
+                    🔥 Amazing Deals & New Arrivals 🔥
+                </h1>
+                <p class="text-xl mb-8">Up to 50% OFF on selected items • Limited time only!</p>
+                <div class="flex flex-wrap gap-4 justify-center">
+                    <div class="glass-card px-6 py-3">
+                        <span class="font-semibold">Free Delivery Above ₹499</span>
+                    </div>
+                    <div class="glass-card px-6 py-3">
+                        <span class="font-semibold">COD Available</span>
+                    </div>
+                    <div class="glass-card px-6 py-3">
+                        <span class="font-semibold">WhatsApp Orders</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Deals Section -->
+    <section class="py-20 bg-cream">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-8">
+                
+                <!-- Deal Product 1 -->
+                <div class="product-card glass-card-light" data-product-id="deal1">
+                    <div class="relative">
+                        <img src="https://images.unsplash.com/photo-1558060370-d644479cb6f7?w=400&h=300&fit=crop" 
+                             alt="Designer Kurta Set" class="w-full h-64 object-cover">
+                        <div class="product-badge badge-new">50% OFF</div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-lg font-semibold mb-2">Designer Kurta Set</h3>
+                        <p class="text-gray-600 text-sm mb-4">Elegant festive wear for men</p>
+                        <div class="flex items-center justify-between mb-4">
+                            <div>
+                                <span class="text-2xl font-bold text-marigold" data-price="1499">₹1,499</span>
+                                <span class="text-gray-500 line-through ml-2">₹2,999</span>
+                            </div>
+                            <div class="flex items-center gap-1 text-yellow-500">
+                                <i class="fas fa-star text-xs"></i>
+                                <span class="text-sm">4.8</span>
+                            </div>
+                        </div>
+                        <div class="flex gap-2">
+                            <button class="add-to-cart flex-1 btn bg-marigold text-white hover:bg-orange-600 text-sm">
+                                <i class="fas fa-shopping-cart"></i> Add to Cart
+                            </button>
+                            <button class="whatsapp-order btn btn-whatsapp flex-1 text-sm">
+                                <i class="fab fa-whatsapp"></i> Order Now
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Deal Product 2 -->
+                <div class="product-card glass-card-light" data-product-id="deal2">
+                    <div class="relative">
+                        <img src="https://images.unsplash.com/photo-1551698618-1dfe5d97d256?w=400&h=300&fit=crop" 
+                             alt="Educational Toys Set" class="w-full h-64 object-cover">
+                        <div class="product-badge badge-bestseller">NEW</div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-lg font-semibold mb-2">Educational Building Blocks</h3>
+                        <p class="text-gray-600 text-sm mb-4">STEM learning toys for kids</p>
+                        <div class="flex items-center justify-between mb-4">
+                            <div>
+                                <span class="text-2xl font-bold text-marigold" data-price="899">₹899</span>
+                                <span class="text-gray-500 line-through ml-2">₹1,299</span>
+                            </div>
+                            <div class="flex items-center gap-1 text-yellow-500">
+                                <i class="fas fa-star text-xs"></i>
+                                <span class="text-sm">4.9</span>
+                            </div>
+                        </div>
+                        <div class="flex gap-2">
+                            <button class="add-to-cart flex-1 btn bg-marigold text-white hover:bg-orange-600 text-sm">
+                                <i class="fas fa-shopping-cart"></i> Add to Cart
+                            </button>
+                            <button class="whatsapp-order btn btn-whatsapp flex-1 text-sm">
+                                <i class="fab fa-whatsapp"></i> Order Now
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Deal Product 3 -->
+                <div class="product-card glass-card-light" data-product-id="deal3">
+                    <div class="relative">
+                        <img src="https://images.unsplash.com/photo-1566150905458-1bf1fc113f0d?w=400&h=300&fit=crop" 
+                             alt="Festival Decoration Set" class="w-full h-64 object-cover">
+                        <div class="product-badge badge-festive">FESTIVE</div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-lg font-semibold mb-2">Diwali Decoration Set</h3>
+                        <p class="text-gray-600 text-sm mb-4">Complete decoration package</p>
+                        <div class="flex items-center justify-between mb-4">
+                            <div>
+                                <span class="text-2xl font-bold text-marigold" data-price="1299">₹1,299</span>
+                                <span class="text-gray-500 line-through ml-2">₹1,999</span>
+                            </div>
+                            <div class="flex items-center gap-1 text-yellow-500">
+                                <i class="fas fa-star text-xs"></i>
+                                <span class="text-sm">4.7</span>
+                            </div>
+                        </div>
+                        <div class="flex gap-2">
+                            <button class="add-to-cart flex-1 btn bg-marigold text-white hover:bg-orange-600 text-sm">
+                                <i class="fas fa-shopping-cart"></i> Add to Cart
+                            </button>
+                            <button class="whatsapp-order btn btn-whatsapp flex-1 text-sm">
+                                <i class="fab fa-whatsapp"></i> Order Now
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Deal Product 4 -->
+                <div class="product-card glass-card-light" data-product-id="deal4">
+                    <div class="relative">
+                        <img src="https://images.unsplash.com/photo-1586790170083-2f9ceadc732d?w=400&h=300&fit=crop" 
+                             alt="Designer Handbag" class="w-full h-64 object-cover">
+                        <div class="product-badge badge-new">40% OFF</div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-lg font-semibold mb-2">Designer Handbag</h3>
+                        <p class="text-gray-600 text-sm mb-4">Premium women's accessories</p>
+                        <div class="flex items-center justify-between mb-4">
+                            <div>
+                                <span class="text-2xl font-bold text-marigold" data-price="1999">₹1,999</span>
+                                <span class="text-gray-500 line-through ml-2">₹3,299</span>
+                            </div>
+                            <div class="flex items-center gap-1 text-yellow-500">
+                                <i class="fas fa-star text-xs"></i>
+                                <span class="text-sm">4.6</span>
+                            </div>
+                        </div>
+                        <div class="flex gap-2">
+                            <button class="add-to-cart flex-1 btn bg-marigold text-white hover:bg-orange-600 text-sm">
+                                <i class="fas fa-shopping-cart"></i> Add to Cart
+                            </button>
+                            <button class="whatsapp-order btn btn-whatsapp flex-1 text-sm">
+                                <i class="fab fa-whatsapp"></i> Order Now
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Deal Product 5 -->
+                <div class="product-card glass-card-light" data-product-id="deal5">
+                    <div class="relative">
+                        <img src="https://images.unsplash.com/photo-1503602642458-232111445657?w=400&h=300&fit=crop" 
+                             alt="Baby Care Set" class="w-full h-64 object-cover">
+                        <div class="product-badge badge-new">NEW</div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-lg font-semibold mb-2">Baby Care Gift Set</h3>
+                        <p class="text-gray-600 text-sm mb-4">Complete care package for babies</p>
+                        <div class="flex items-center justify-between mb-4">
+                            <div>
+                                <span class="text-2xl font-bold text-marigold" data-price="799">₹799</span>
+                                <span class="text-gray-500 line-through ml-2">₹1,199</span>
+                            </div>
+                            <div class="flex items-center gap-1 text-yellow-500">
+                                <i class="fas fa-star text-xs"></i>
+                                <span class="text-sm">4.8</span>
+                            </div>
+                        </div>
+                        <div class="flex gap-2">
+                            <button class="add-to-cart flex-1 btn bg-marigold text-white hover:bg-orange-600 text-sm">
+                                <i class="fas fa-shopping-cart"></i> Add to Cart
+                            </button>
+                            <button class="whatsapp-order btn btn-whatsapp flex-1 text-sm">
+                                <i class="fab fa-whatsapp"></i> Order Now
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Deal Product 6 -->
+                <div class="product-card glass-card-light" data-product-id="deal6">
+                    <div class="relative">
+                        <img src="https://images.unsplash.com/photo-1553062407-98eeb64c6a62?w=400&h=300&fit=crop" 
+                             alt="School Supplies Kit" class="w-full h-64 object-cover">
+                        <div class="product-badge badge-bestseller">BESTSELLER</div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-lg font-semibold mb-2">Complete School Kit</h3>
+                        <p class="text-gray-600 text-sm mb-4">Everything needed for school</p>
+                        <div class="flex items-center justify-between mb-4">
+                            <div>
+                                <span class="text-2xl font-bold text-marigold" data-price="699">₹699</span>
+                                <span class="text-gray-500 line-through ml-2">₹999</span>
+                            </div>
+                            <div class="flex items-center gap-1 text-yellow-500">
+                                <i class="fas fa-star text-xs"></i>
+                                <span class="text-sm">4.9</span>
+                            </div>
+                        </div>
+                        <div class="flex gap-2">
+                            <button class="add-to-cart flex-1 btn bg-marigold text-white hover:bg-orange-600 text-sm">
+                                <i class="fas fa-shopping-cart"></i> Add to Cart
+                            </button>
+                            <button class="whatsapp-order btn btn-whatsapp flex-1 text-sm">
+                                <i class="fab fa-whatsapp"></i> Order Now
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Load More Button -->
+            <div class="text-center mt-12">
+                <button class="load-more-btn btn btn-primary text-lg px-8 py-3">
+                    Load More Deals
+                    <i class="fas fa-arrow-down ml-2"></i>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- WhatsApp Floating Button -->
+    <a href="https://wa.me/916202815368" class="whatsapp-float" target="_blank">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <div>
+                    <div class="flex items-center mb-4">
+                        <div class="w-8 h-8 bg-gradient-to-r from-marigold to-deep-red rounded-full flex items-center justify-center mr-3">
+                            <i class="fas fa-store text-white"></i>
+                        </div>
+                        <span class="text-xl font-bold">BazaaaaaarOne</span>
+                    </div>
+                    <p class="text-gray-400 mb-4">
+                        Amazing deals and unique products for every celebration. Your trusted shopping partner.
+                    </p>
+                </div>
+
+                <div>
+                    <h3 class="text-lg font-semibold mb-6">Categories</h3>
+                    <ul class="space-y-3">
+                        <li><a href="category.html?cat=toys" class="text-gray-400 hover:text-white">Toys & Games</a></li>
+                        <li><a href="category.html?cat=clothing" class="text-gray-400 hover:text-white">Designer Clothing</a></li>
+                        <li><a href="category.html?cat=gifts" class="text-gray-400 hover:text-white">Gifts & Party</a></li>
+                        <li><a href="festival-finds.html" class="text-gray-400 hover:text-white">Festival Finds</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h3 class="text-lg font-semibold mb-6">Connect With Us</h3>
+                    <div class="space-y-4">
+                        <a href="https://instagram.com/anikettt.tsx" target="_blank" class="flex items-center text-gray-400 hover:text-pink-400 transition-colors">
+                            <i class="fab fa-instagram text-2xl mr-3"></i>
+                            <span>@anikettt.tsx</span>
+                        </a>
+                        <a href="mailto:prashataniket025@gmail.com" class="flex items-center text-gray-400 hover:text-blue-400 transition-colors">
+                            <i class="fas fa-envelope text-xl mr-3"></i>
+                            <span>prashataniket025@gmail.com</span>
+                        </a>
+                        <a href="tel:+916202815368" class="flex items-center text-gray-400 hover:text-green-400 transition-colors">
+                            <i class="fas fa-phone text-xl mr-3"></i>
+                            <span>+91 62028 15368</span>
+                        </a>
+                        <a href="https://wa.me/916202815368" target="_blank" class="flex items-center text-gray-400 hover:text-green-400 transition-colors">
+                            <i class="fab fa-whatsapp text-2xl mr-3"></i>
+                            <span>WhatsApp Orders</span>
+                        </a>
+                    </div>
+                </div>
+
+                <div>
+                    <h3 class="text-lg font-semibold mb-6">Contact Info</h3>
+                    <div class="space-y-3">
+                        <div class="flex items-center">
+                            <i class="fas fa-map-marker-alt text-marigold mr-3"></i>
+                            <span class="text-gray-400">Delhi/NCR, India</span>
+                        </div>
+                        <div class="mt-6">
+                            <a href="https://wa.me/916202815368" class="btn btn-whatsapp w-full justify-center">
+                                <i class="fab fa-whatsapp"></i>
+                                Order on WhatsApp
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="border-t border-gray-800 mt-12 pt-8 text-center">
+                <p class="text-gray-400">
+                    © 2024 BazaaaaaarOne. All rights reserved. Made with ❤️ for celebrations.
+                </p>
+            </div>
+        </div>
+    </footer>

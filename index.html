@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BazaaaaaarOne - Delhi's Best Kids Toys & Festival Shopping | Diwali Collection</title>
+    
+    <!-- Enhanced SEO Meta Tags -->
+    <meta name="description" content="Delhi's premier destination for kids toys, festival gifts, and Diwali shopping. WhatsApp ordering, free delivery above ₹999. Trending toys, festive decor & gift hampers.">
+    <meta name="keywords" content="kids toys Delhi, Diwali shopping, festival gifts, toys online, WhatsApp shopping, children toys, festive decoration, gift hampers, Delhi toy store, Ganesh idols, diya collection">
+    <meta name="author" content="BazaaaaaarOne">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="https://bazaaaaaar.com/">
+    
+    <!-- Open Graph / Social Media -->
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="BazaaaaaarOne - Delhi's Best Kids Toys & Festival Shopping">
+    <meta property="og:description" content="Discover amazing toys, gifts, and festival collections. Order via WhatsApp with free delivery above ₹999. Perfect for Diwali celebrations!">
+    <meta property="og:image" content="https://bazaaaaaar.com/assets/social-banner.jpg">
+    <meta property="og:url" content="https://bazaaaaaar.com/">
+    <meta property="og:site_name" content="BazaaaaaarOne">
+    
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="BazaaaaaarOne - Delhi's Best Kids Toys & Festival Shopping">
+    <meta name="twitter:description" content="Discover amazing toys, gifts, and festival collections. Order via WhatsApp with free delivery above ₹999.">
+    <meta name="twitter:image" content="https://bazaaaaaar.com/assets/social-banner.jpg">
+    
+    <!-- Schema.org Markup -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Store",
+      "name": "BazaaaaaarOne",
+      "description": "Delhi's premier destination for kids toys, festival gifts, and Diwali shopping",
+      "url": "https://bazaaaaaar.com",
+      "logo": "https://bazaaaaaar.com/assets/logo.png",
+      "image": "https://bazaaaaaar.com/assets/store-banner.jpg",
+      "telephone": "+91-62028-15368",
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "Delhi",
+        "addressRegion": "NCR",
+        "addressCountry": "IN"
+      },
+      "geo": {
+        "@type": "GeoCoordinates",
+        "latitude": "28.6139",
+        "longitude": "77.2090"
+      },
+      "openingHours": "Mo-Su 09:00-21:00",
+      "priceRange": "₹₹",
+      "paymentAccepted": ["Cash", "UPI", "Paytm"],
+      "hasOfferCatalog": {
+        "@type": "OfferCatalog",
+        "name": "BazaaaaaarOne Product Catalog",
+        "itemListElement": [
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Product",
+              "name": "Kids Toys",
+              "category": "Toys & Games"
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Product",
+              "name": "Festival Gifts",
+              "category": "Gifts & Decorations"
+            }
+          }
+        ]
+      },
+      "potentialAction": {
+        "@type": "OrderAction",
+        "target": "https://wa.me/916202815368",
+        "deliveryMethod": "OnSitePickup"
+      }
+    }
+    </script>
+    
+    <!-- Fonts and Icons -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Stylesheets -->
+    <link rel="stylesheet" href="css/styles.css">
+    
+    <!-- TailwindCSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'marigold': '#FF8C42',
+                        'deep-red': '#C5282F',
+                        'teal': '#20B2AA',
+                        'gold': '#FFD700',
+                        'warm-orange': '#FF6B35',
+                        'cream': '#FFF8E7'
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar fixed top-0 w-full z-50 bg-white/95 backdrop-blur-lg border-b border-marigold/10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <!-- Logo -->
+                <div class="flex items-center">
+                    <a href="index.html" class="flex items-center space-x-2">
+                        <div class="w-10 h-10 bg-gradient-to-r from-marigold to-warm-orange rounded-full flex items-center justify-center">
+                            <i class="fas fa-store text-white text-lg"></i>
+                        </div>
+                        <span class="text-xl font-bold bg-gradient-to-r from-marigold to-deep-red bg-clip-text text-transparent">
+                            BazaaaaaarOne
+                        </span>
+                    </a>
+                </div>
+
+                <!-- Desktop Navigation -->
+                <div class="hidden md:flex items-center space-x-8">
+                    <a href="index.html" class="nav-link">Home</a>
+                    <a href="categories.html" class="nav-link">Categories</a>
+                    <a href="festival-finds.html" class="nav-link">Festival Finds</a>
+                    <a href="deals.html" class="nav-link">Deals</a>
+                    <a href="contact.html" class="nav-link">Contact</a>
+                </div>
+
+                <!-- Cart and Mobile Menu -->
+                <div class="flex items-center space-x-4">
+                    <!-- Removed search button -->
+                    
+                    <!-- Removed cart button -->
+                    
+                    <button class="md:hidden p-2" onclick="toggleMobileMenu()">
+                        <i class="fas fa-bars"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero-banner pt-16 min-h-screen flex items-center relative overflow-hidden">
+        <div class="absolute inset-0 overflow-hidden">
+            <div class="absolute top-20 left-10 text-4xl animate-bounce">🪔</div>
+            <div class="absolute top-40 right-20 text-3xl animate-pulse">✨</div>
+            <div class="absolute bottom-32 left-20 text-2xl animate-spin">🎁</div>
+            <div class="absolute bottom-20 right-10 text-5xl float">🏮</div>
+        </div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="grid lg:grid-cols-2 gap-12 items-center">
+                <div class="text-center lg:text-left">
+                    <h1 class="text-4xl md:text-6xl lg:text-7xl font-bold text-white mb-6 leading-tight">
+                        Celebrate Every 
+                        <span class="block bg-gradient-to-r from-gold to-yellow-300 bg-clip-text text-transparent sparkle">
+                            Utsav
+                        </span>
+                        with BazaaaaaarOne
+                    </h1>
+                    
+                    <p class="text-xl md:text-2xl text-white/90 mb-8 leading-relaxed">
+                        Toys, Gifts & Festival Finds — all in one store.<br>
+                        <span class="font-semibold">Order in 1 click on WhatsApp.</span>
+                    </p>
+
+                    <div class="festival-countdown bg-white/10 backdrop-blur-md rounded-2xl p-6 mb-8 glass-card">
+                        <div class="text-white text-center">
+                            <h3 class="text-lg font-semibold mb-4">🪔 Diwali Countdown 🪔</h3>
+                            <div id="countdown-timer"></div>
+                        </div>
+                    </div>
+
+                    <div class="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start">
+                        <a href="festival-finds.html" class="btn btn-primary text-lg px-8 py-4">
+                            <i class="fas fa-star"></i>
+                            Shop Festival Finds
+                        </a>
+                        <a href="#categories" class="btn btn-secondary text-lg px-8 py-4">
+                            <i class="fas fa-gift"></i>
+                            Browse Categories
+                        </a>
+                    </div>
+
+                    <div class="mt-12 grid grid-cols-1 sm:grid-cols-3 gap-6">
+                        <div class="glass-card p-4 text-center text-white">
+                            <i class="fas fa-shipping-fast text-2xl mb-2 text-gold"></i>
+                            <p class="font-medium">Free Delivery</p>
+                            <p class="text-sm opacity-80">Above ₹499</p>
+                        </div>
+                        <div class="glass-card p-4 text-center text-white">
+                            <i class="fab fa-whatsapp text-2xl mb-2 text-green-400"></i>
+                            <p class="font-medium">WhatsApp Orders</p>
+                            <p class="text-sm opacity-80">Quick & Easy</p>
+                        </div>
+                        <div class="glass-card p-4 text-center text-white">
+                            <i class="fas fa-money-bill-wave text-2xl mb-2 text-gold"></i>
+                            <p class="font-medium">COD Available</p>
+                            <p class="text-sm opacity-80">Pay on Delivery</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="relative">
+                    <div class="glass-card p-8 text-center">
+                        <img src="https://images.unsplash.com/photo-1607344645866-009c7d0b063c?w=500&h=400&fit=crop" 
+                             alt="Festival Celebration" 
+                             class="w-full h-96 object-cover rounded-2xl shadow-2xl">
+                        
+                        <div class="absolute -top-4 -left-4 bg-gradient-to-r from-deep-red to-marigold text-white px-4 py-2 rounded-full font-bold float">
+                            🎉 Festive Sale
+                        </div>
+                        <div class="absolute -bottom-4 -right-4 bg-gradient-to-r from-gold to-yellow-400 text-deep-red px-4 py-2 rounded-full font-bold glow">
+                            Up to 50% OFF
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Categories Section -->
+    <section id="categories" class="py-20 bg-cream">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl md:text-5xl font-bold text-gray-800 mb-6">
+                    Shop by Category
+                </h2>
+                <p class="text-xl text-gray-600 max-w-3xl mx-auto">
+                    Discover our curated collection of toys, gifts, and festive items for every celebration
+                </p>
+            </div>
+
+            <div class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-4 gap-6">
+                <div class="category-card bg-white p-6 hover:shadow-xl transition-all duration-300 cursor-pointer" onclick="location.href='category.html?cat=toys'">
+                    <div class="text-center">
+                        <div class="w-16 h-16 mx-auto mb-4 bg-gradient-to-r from-blue-400 to-blue-600 rounded-full flex items-center justify-center">
+                            <i class="fas fa-gamepad text-white text-2xl"></i>
+                        </div>
+                        <h3 class="text-lg font-semibold text-gray-800 mb-2">Toys & Games</h3>
+                        <p class="text-sm text-gray-600">Fun for all ages</p>
+                    </div>
+                </div>
+
+                <div class="category-card bg-white p-6 hover:shadow-xl transition-all duration-300 cursor-pointer" onclick="location.href='category.html?cat=clothing'">
+                    <div class="text-center">
+                        <div class="w-16 h-16 mx-auto mb-4 bg-gradient-to-r from-pink-400 to-pink-600 rounded-full flex items-center justify-center">
+                            <i class="fas fa-tshirt text-white text-2xl"></i>
+                        </div>
+                        <h3 class="text-lg font-semibold text-gray-800 mb-2">Designer Clothing</h3>
+                        <p class="text-sm text-gray-600">Men's & Women's Unique Fashion</p>
+                    </div>
+                </div>
+
+                <div class="category-card bg-white p-6 hover:shadow-xl transition-all duration-300 cursor-pointer" onclick="location.href='category.html?cat=gifts'">
+                    <div class="text-center">
+                        <div class="w-16 h-16 mx-auto mb-4 bg-gradient-to-r from-purple-400 to-purple-600 rounded-full flex items-center justify-center">
+                            <i class="fas fa-gift text-white text-2xl"></i>
+                        </div>
+                        <h3 class="text-lg font-semibold text-gray-800 mb-2">Gifts & Party</h3>
+                        <p class="text-sm text-gray-600">Perfect celebrations</p>
+                    </div>
+                </div>
+
+                <div class="category-card bg-white p-6 hover:shadow-xl transition-all duration-300 cursor-pointer" onclick="location.href='festival-finds.html'">
+                    <div class="text-center">
+                        <div class="w-16 h-16 mx-auto mb-4 bg-gradient-to-r from-marigold to-deep-red rounded-full flex items-center justify-center sparkle">
+                            <i class="fas fa-star text-white text-2xl"></i>
+                        </div>
+                        <h3 class="text-lg font-semibold text-gray-800 mb-2">Festival Finds</h3>
+                        <p class="text-sm text-gray-600">Celebrate in style</p>
+                    </div>
+                </div>
+
+                <div class="category-card bg-white p-6 hover:shadow-xl transition-all duration-300 cursor-pointer" onclick="location.href='category.html?cat=nursery'">
+                    <div class="text-center">
+                        <div class="w-16 h-16 mx-auto mb-4 bg-gradient-to-r from-green-400 to-green-600 rounded-full flex items-center justify-center">
+                            <i class="fas fa-baby text-white text-2xl"></i>
+                        </div>
+                        <h3 class="text-lg font-semibold text-gray-800 mb-2">Nursery & Baby</h3>
+                        <p class="text-sm text-gray-600">For little ones</p>
+                    </div>
+                </div>
+
+                <div class="category-card bg-white p-6 hover:shadow-xl transition-all duration-300 cursor-pointer" onclick="location.href='category.html?cat=school'">
+                    <div class="text-center">
+                        <div class="w-16 h-16 mx-auto mb-4 bg-gradient-to-r from-indigo-400 to-indigo-600 rounded-full flex items-center justify-center">
+                            <i class="fas fa-graduation-cap text-white text-2xl"></i>
+                        </div>
+                        <h3 class="text-lg font-semibold text-gray-800 mb-2">School Supplies</h3>
+                        <p class="text-sm text-gray-600">Learning essentials</p>
+                    </div>
+                </div>
+
+                <div class="category-card bg-white p-6 hover:shadow-xl transition-all duration-300 cursor-pointer" onclick="location.href='category.html?cat=educational'">
+                    <div class="text-center">
+                        <div class="w-16 h-16 mx-auto mb-4 bg-gradient-to-r from-teal-400 to-teal-600 rounded-full flex items-center justify-center">
+                            <i class="fas fa-book text-white text-2xl"></i>
+                        </div>
+                        <h3 class="text-lg font-semibold text-gray-800 mb-2">Educational</h3>
+                        <p class="text-sm text-gray-600">Learn & grow</p>
+                    </div>
+                </div>
+
+                <div class="category-card bg-white p-6 hover:shadow-xl transition-all duration-300 cursor-pointer" onclick="location.href='deals.html'">
+                    <div class="text-center">
+                        <div class="w-16 h-16 mx-auto mb-4 bg-gradient-to-r from-red-400 to-red-600 rounded-full flex items-center justify-center">
+                            <i class="fas fa-tags text-white text-2xl"></i>
+                        </div>
+                        <h3 class="text-lg font-semibold text-gray-800 mb-2">Deals & New</h3>
+                        <p class="text-sm text-gray-600">Latest offers</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Festival Special Banner -->
+    <section class="festival-banner py-16 relative overflow-hidden">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="text-center text-white">
+                <h2 class="text-4xl md:text-5xl font-bold mb-6">
+                    🪔 Diwali Special Collection 🪔
+                </h2>
+                <p class="text-xl mb-8 opacity-90">
+                    Celebrate the festival of lights with our curated festive collection
+                </p>
+                <div class="grid md:grid-cols-3 gap-8 mb-12">
+                    <div class="glass-card p-6 text-center">
+                        <div class="text-4xl mb-4">🏮</div>
+                        <h3 class="text-xl font-semibold mb-2">Laxmi Ganesh Idols</h3>
+                        <p class="opacity-80">Beautiful handcrafted idols for your puja</p>
+                    </div>
+                    <div class="glass-card p-6 text-center">
+                        <div class="text-4xl mb-4">🎁</div>
+                        <h3 class="text-xl font-semibold mb-2">Gift Hampers</h3>
+                        <p class="opacity-80">Perfectly curated festive gift boxes</p>
+                    </div>
+                    <div class="glass-card p-6 text-center">
+                        <div class="text-4xl mb-4">✨</div>
+                        <h3 class="text-xl font-semibold mb-2">Home Décor</h3>
+                        <p class="opacity-80">Transform your home for the festivities</p>
+                    </div>
+                </div>
+                <a href="festival-finds.html" class="btn btn-primary text-xl px-12 py-4">
+                    <i class="fas fa-sparkles"></i>
+                    Explore Festival Collection
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+            <div class="grid md:grid-cols-4 gap-8">
+                <div>
+                    <div class="flex items-center space-x-2 mb-6">
+                        <div class="w-8 h-8 bg-gradient-to-r from-marigold to-warm-orange rounded-full flex items-center justify-center">
+                            <i class="fas fa-store text-white"></i>
+                        </div>
+                        <span class="text-xl font-bold">BazaaaaaarOne</span>
+                    </div>
+                    <p class="text-gray-400 mb-4">
+                        Your one-stop destination for toys, gifts, and festive celebrations. 
+                        Spreading joy across Delhi/NCR.
+                    </p>
+                </div>
+
+                <div>
+                    <h3 class="text-lg font-semibold mb-6">Quick Links</h3>
+                    <ul class="space-y-3">
+                        <li><a href="index.html" class="text-gray-400 hover:text-white">Home</a></li>
+                        <li><a href="categories.html" class="text-gray-400 hover:text-white">Categories</a></li>
+                        <li><a href="festival-finds.html" class="text-gray-400 hover:text-white">Festival Finds</a></li>
+                        <li><a href="deals.html" class="text-gray-400 hover:text-white">Deals</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h3 class="text-lg font-semibold mb-6">Connect With Us</h3>
+                    <div class="space-y-4">
+                        <a href="https://instagram.com/anikettt.tsx" target="_blank" class="flex items-center text-gray-400 hover:text-pink-400 transition-colors">
+                            <i class="fab fa-instagram text-2xl mr-3"></i>
+                            <span>@anikettt.tsx</span>
+                        </a>
+                        <a href="mailto:prashataniket025@gmail.com" class="flex items-center text-gray-400 hover:text-blue-400 transition-colors">
+                            <i class="fas fa-envelope text-xl mr-3"></i>
+                            <span>prashataniket025@gmail.com</span>
+                        </a>
+                        <a href="tel:+916202815368" class="flex items-center text-gray-400 hover:text-green-400 transition-colors">
+                            <i class="fas fa-phone text-xl mr-3"></i>
+                            <span>+91 62028 15368</span>
+                        </a>
+                        <a href="https://wa.me/916202815368" target="_blank" class="flex items-center text-gray-400 hover:text-green-400 transition-colors">
+                            <i class="fab fa-whatsapp text-2xl mr-3"></i>
+                            <span>WhatsApp Orders</span>
+                        </a>
+                    </div>
+                </div>
+
+                <div>
+                    <h3 class="text-lg font-semibold mb-6">Contact Info</h3>
+                    <div class="space-y-3">
+                        <div class="flex items-center">
+                            <i class="fas fa-map-marker-alt text-marigold mr-3"></i>
+                            <span class="text-gray-400">Delhi/NCR, India</span>
+                        </div>
+                        <div class="mt-6">
+                            <a href="https://wa.me/916202815368" class="btn btn-whatsapp w-full justify-center">
+                                <i class="fab fa-whatsapp"></i>
+                                Order on WhatsApp
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="border-t border-gray-800 mt-12 pt-8 text-center">
+                <p class="text-gray-400">
+                    © 2024 BazaaaaaarOne. All rights reserved. Made with ❤️ for celebrations.
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- WhatsApp Floating Button -->
+    <a href="https://wa.me/916202815368" class="whatsapp-float" target="_blank">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <!-- JavaScript -->
+    <script src="js/resilience.js"></script>
+    <script src="js/main.js"></script>
+    <script>
+        // Initialize Diwali countdown
+        initFestivalCountdown('2024-11-01');
+        
+        // Toggle functions
+        function toggleMobileMenu() {
+            const mobileMenu = document.getElementById('mobile-menu');
+            mobileMenu.classList.toggle('hidden');
+        }
+    </script>
+</body>
+</html>

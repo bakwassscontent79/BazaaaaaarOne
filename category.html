@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title id="page-title">Category - BazaaaaaarOne</title>
+    <meta name="description" content="Browse our amazing collection of products by category at BazaaaaaarOne. Designer clothing, toys, gifts and more.">
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="assets/favicon.ico">
+    
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    
+    <!-- TailwindCSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/styles.css">
+    
+    <!-- TailwindCSS Config -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        marigold: '#FF8C42',
+                        'deep-red': '#C5282F',
+                        teal: '#20B2AA',
+                        gold: '#FFD700',
+                        cream: '#FFF8E7'
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <!-- Logo -->
+                <div class="logo-container">
+                    <a href="index.html" class="flex items-center space-x-2">
+                        <div class="text-2xl">🎁</div>
+                        <span class="text-xl font-bold bg-gradient-to-r from-marigold to-deep-red bg-clip-text text-transparent">
+                            BazaaaaaarOne
+                        </span>
+                    </a>
+                </div>
+
+                <!-- Desktop Navigation -->
+                <div class="hidden md:flex items-center space-x-8">
+                    <a href="index.html" class="nav-link">Home</a>
+                    <a href="categories.html" class="nav-link">Categories</a>
+                    <a href="festival-finds.html" class="nav-link">Festival Finds</a>
+                    <a href="deals.html" class="nav-link">Deals</a>
+                    <a href="contact.html" class="nav-link">Contact</a>
+                </div>
+
+                <!-- Cart and Mobile Menu -->
+                <div class="flex items-center space-x-4">
+                    <button class="p-2 hover:text-marigold transition-colors" onclick="toggleSearch()">
+                        <i class="fas fa-search"></i>
+                    </button>
+                    
+                    <button class="cart-toggle relative p-2 hover:text-marigold transition-colors">
+                        <i class="fas fa-shopping-cart text-lg"></i>
+                        <span class="cart-count absolute -top-1 -right-1 bg-red-500 text-white text-xs rounded-full w-5 h-5 flex items-center justify-center">0</span>
+                    </button>
+                    
+                    <button class="md:hidden p-2" onclick="toggleMobileMenu()">
+                        <i class="fas fa-bars"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero-banner py-20" id="category-hero">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center text-white">
+                <h1 id="category-title" class="text-4xl md:text-6xl font-bold mb-6">
+                    Category Products
+                </h1>
+                <p id="category-description" class="text-xl mb-8">Discover amazing products in this category</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Products Section -->
+    <section class="py-20 bg-cream">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="category-products grid md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-8" id="products-container">
+                <!-- Products will be loaded here dynamically -->
+            </div>
+
+            <!-- Load More Button -->
+            <div class="text-center mt-12">
+                <button class="load-more-btn btn btn-primary text-lg px-8 py-3">
+                    Load More Products
+                    <i class="fas fa-arrow-down ml-2"></i>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <div>
+                    <div class="flex items-center mb-4">
+                        <div class="w-8 h-8 bg-gradient-to-r from-marigold to-deep-red rounded-full flex items-center justify-center mr-3">
+                            <i class="fas fa-store text-white"></i>
+                        </div>
+                        <span class="text-xl font-bold">BazaaaaaarOne</span>
+                    </div>
+                    <p class="text-gray-400 mb-4">
+                        Discover amazing products across all categories. Quality and style guaranteed.
+                    </p>
+                </div>
+
+                <div>
+                    <h3 class="text-lg font-semibold mb-6">Categories</h3>
+                    <ul class="space-y-3">
+                        <li><a href="category.html?cat=toys" class="text-gray-400 hover:text-white">Toys & Games</a></li>
+                        <li><a href="category.html?cat=clothing" class="text-gray-400 hover:text-white">Designer Clothing</a></li>
+                        <li><a href="category.html?cat=gifts" class="text-gray-400 hover:text-white">Gifts & Party</a></li>
+                        <li><a href="category.html?cat=educational" class="text-gray-400 hover:text-white">Educational</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h3 class="text-lg font-semibold mb-6">Connect With Us</h3>
+                    <div class="space-y-4">
+                        <a href="https://instagram.com/anikettt.tsx" target="_blank" class="flex items-center text-gray-400 hover:text-pink-400 transition-colors">
+                            <i class="fab fa-instagram text-2xl mr-3"></i>
+                            <span>@anikettt.tsx</span>
+                        </a>
+                        <a href="mailto:prashataniket025@gmail.com" class="flex items-center text-gray-400 hover:text-blue-400 transition-colors">
+                            <i class="fas fa-envelope text-xl mr-3"></i>
+                            <span>prashataniket025@gmail.com</span>
+                        </a>
+                        <a href="tel:+916202815368" class="flex items-center text-gray-400 hover:text-green-400 transition-colors">
+                            <i class="fas fa-phone text-xl mr-3"></i>
+                            <span>+91 62028 15368</span>
+                        </a>
+                        <a href="https://wa.me/916202815368" target="_blank" class="flex items-center text-gray-400 hover:text-green-400 transition-colors">
+                            <i class="fab fa-whatsapp text-2xl mr-3"></i>
+                            <span>WhatsApp Orders</span>
+                        </a>
+                    </div>
+                </div>
+
+                <div>
+                    <h3 class="text-lg font-semibold mb-6">Contact Info</h3>
+                    <div class="space-y-3">
+                        <div class="flex items-center">
+                            <i class="fas fa-map-marker-alt text-marigold mr-3"></i>
+                            <span class="text-gray-400">Delhi/NCR, India</span>
+                        </div>
+                        <div class="mt-6">
+                            <a href="https://wa.me/916202815368" class="btn btn-whatsapp w-full justify-center">
+                                <i class="fab fa-whatsapp"></i>
+                                Order on WhatsApp
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="border-t border-gray-800 mt-12 pt-8 text-center">
+                <p class="text-gray-400">
+                    © 2024 BazaaaaaarOne. All rights reserved. Made with ❤️ for celebrations.
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- WhatsApp Floating Button -->
+    <a href="https://wa.me/916202815368" class="whatsapp-float" target="_blank">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <!-- JavaScript -->
+    <script src="js/cart.js"></script>
+    <script src="js/main.js"></script>
+    <script>
+        // Category data and initialization
+        const categories = {
+            toys: {
+                title: '🧸 Toys & Games',
+                description: 'Fun and educational toys for all ages',
+                hero: 'bg-gradient-to-r from-blue-400 to-blue-600',
+                products: [
+                    {
+                        id: 'toy1',
+                        name: 'Educational Building Blocks',
+                        price: 899,
+                        originalPrice: 1299,
+                        image: 'https://images.unsplash.com/photo-1551698618-1dfe5d97d256?w=400&h=300&fit=crop',
+                        description: 'STEM learning toys for kids',
+                        badge: 'NEW'
+                    },
+                    {
+                        id: 'toy2',
+                        name: 'Remote Control Car',
+                        price: 1499,
+                        originalPrice: 2199,
+                        image: 'https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=400&h=300&fit=crop',
+                        description: 'High-speed racing car with lights',
+                        badge: 'BESTSELLER'
+                    },
+                    {
+                        id: 'toy3',
+                        name: 'Art & Craft Set',
+                        price: 699,
+                        originalPrice: 999,
+                        image: 'https://images.unsplash.com/photo-1513475382585-d06e58bcb0e0?w=400&h=300&fit=crop',
+                        description: 'Complete creative kit for kids',
+                        badge: '30% OFF'
+                    }
+                ]
+            },
+            clothing: {
+                title: '👔 Designer Clothing',
+                description: 'Unique designer wear for men and women',
+                hero: 'bg-gradient-to-r from-pink-400 to-pink-600',
+                products: [
+                    {
+                        id: 'cloth1',
+                        name: 'Designer Kurta Set (Men)',
+                        price: 1499,
+                        originalPrice: 2999,
+                        image: 'https://images.unsplash.com/photo-1558060370-d644479cb6f7?w=400&h=300&fit=crop',
+                        description: 'Elegant festive wear for men',
+                        badge: '50% OFF'
+                    },
+                    {
+                        id: 'cloth2',
+                        name: 'Designer Saree',
+                        price: 2499,
+                        originalPrice: 3999,
+                        image: 'https://images.unsplash.com/photo-1610030469983-98e550d6193c?w=400&h=300&fit=crop',
+                        description: 'Premium silk saree with embroidery',
+                        badge: 'PREMIUM'
+                    },
+                    {
+                        id: 'cloth3',
+                        name: 'Designer Shirt (Men)',
+                        price: 999,
+                        originalPrice: 1599,
+                        image: 'https://images.unsplash.com/photo-1620012253295-c15cc3e65df4?w=400&h=300&fit=crop',
+                        description: 'Premium cotton formal shirt',
+                        badge: 'NEW'
+                    }
+                ]
+            },
+            gifts: {
+                title: '🎁 Gifts & Party Supplies',
+                description: 'Perfect gifts for every celebration',
+                hero: 'bg-gradient-to-r from-purple-400 to-purple-600',
+                products: [
+                    {
+                        id: 'gift1',
+                        name: 'Gift Hamper Set',
+                        price: 1299,
+                        originalPrice: 1899,
+                        image: 'https://images.unsplash.com/photo-1549465220-1a8b9238cd48?w=400&h=300&fit=crop',
+                        description: 'Curated gift collection for loved ones',
+                        badge: 'POPULAR'
+                    },
+                    {
+                        id: 'gift2',
+                        name: 'Party Decoration Kit',
+                        price: 899,
+                        originalPrice: 1299,
+                        image: 'https://images.unsplash.com/photo-1530103862676-de8c9debad1d?w=400&h=300&fit=crop',
+                        description: 'Complete party setup essentials',
+                        badge: '30% OFF'
+                    }
+                ]
+            },
+            nursery: {
+                title: '👶 Nursery & Baby Care',
+                description: 'Everything for your little ones',
+                hero: 'bg-gradient-to-r from-green-400 to-green-600',
+                products: [
+                    {
+                        id: 'baby1',
+                        name: 'Baby Care Gift Set',
+                        price: 799,
+                        originalPrice: 1199,
+                        image: 'https://images.unsplash.com/photo-1503602642458-232111445657?w=400&h=300&fit=crop',
+                        description: 'Complete care package for babies',
+                        badge: 'NEW'
+                    },
+                    {
+                        id: 'baby2',
+                        name: 'Soft Toy Collection',
+                        price: 599,
+                        originalPrice: 899,
+                        image: 'https://images.unsplash.com/photo-1566006461-9a0cef49e0c5?w=400&h=300&fit=crop',
+                        description: 'Cuddly and safe soft toys',
+                        badge: 'SAFE'
+                    }
+                ]
+            },
+            school: {
+                title: '🎓 School Supplies',
+                description: 'All educational needs in one place',
+                hero: 'bg-gradient-to-r from-indigo-400 to-indigo-600',
+                products: [
+                    {
+                        id: 'school1',
+                        name: 'Complete School Kit',
+                        price: 699,
+                        originalPrice: 999,
+                        image: 'https://images.unsplash.com/photo-1553062407-98eeb64c6a62?w=400&h=300&fit=crop',
+                        description: 'Everything needed for school',
+                        badge: 'BESTSELLER'
+                    },
+                    {
+                        id: 'school2',
+                        name: 'Premium Backpack',
+                        price: 1299,
+                        originalPrice: 1899,
+                        image: 'https://images.unsplash.com/photo-1553062407-98eeb64c6a62?w=400&h=300&fit=crop',
+                        description: 'Durable and spacious school bag',
+                        badge: 'QUALITY'
+                    }
+                ]
+            },
+            educational: {
+                title: '📚 Educational Products',
+                description: 'Learn and grow with our educational range',
+                hero: 'bg-gradient-to-r from-teal-400 to-teal-600',
+                products: [
+                    {
+                        id: 'edu1',
+                        name: 'Interactive Learning Kit',
+                        price: 1199,
+                        originalPrice: 1699,
+                        image: 'https://images.unsplash.com/photo-1509062522246-3755977927d7?w=400&h=300&fit=crop',
+                        description: 'Hands-on learning experience',
+                        badge: 'SMART'
+                    },
+                    {
+                        id: 'edu2',
+                        name: 'Science Experiment Set',
+                        price: 899,
+                        originalPrice: 1299,
+                        image: 'https://images.unsplash.com/photo-1532094349884-543bc11b234d?w=400&h=300&fit=crop',
+                        description: 'Fun science experiments for kids',
+                        badge: 'FUN'
+                    }
+                ]
+            }
+        };
+
+        // Initialize category page
+        function initCategoryPage() {
+            const urlParams = new URLSearchParams(window.location.search);
+            const categoryParam = urlParams.get('cat') || 'toys';
+            const category = categories[categoryParam] || categories.toys;
+
+            // Update page title and meta
+            document.getElementById('page-title').textContent = `${category.title} - BazaaaaaarOne`;
+            document.getElementById('category-title').textContent = category.title;
+            document.getElementById('category-description').textContent = category.description;
+            document.getElementById('category-hero').className = `hero-banner py-20 ${category.hero}`;
+
+            // Load products
+            loadCategoryProducts(category.products);
+        }
+
+        function loadCategoryProducts(products) {
+            const container = document.getElementById('products-container');
+            container.innerHTML = products.map(product => `
+                <div class="product-card glass-card-light" data-product-id="${product.id}">
+                    <div class="relative">
+                        <img src="${product.image}" alt="${product.name}" class="w-full h-64 object-cover">
+                        <div class="product-badge ${getBadgeClass(product.badge)}">${product.badge}</div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-lg font-semibold mb-2">${product.name}</h3>
+                        <p class="text-gray-600 text-sm mb-4">${product.description}</p>
+                        <div class="flex items-center justify-between mb-4">
+                            <div>
+                                <span class="text-2xl font-bold text-marigold" data-price="${product.price}">₹${product.price.toLocaleString()}</span>
+                                ${product.originalPrice ? `<span class="text-gray-500 line-through ml-2">₹${product.originalPrice.toLocaleString()}</span>` : ''}
+                            </div>
+                            <div class="flex items-center gap-1 text-yellow-500">
+                                <i class="fas fa-star text-xs"></i>
+                                <span class="text-sm">4.${Math.floor(Math.random() * 4) + 6}</span>
+                            </div>
+                        </div>
+                        <div class="flex gap-2">
+                            <button class="add-to-cart flex-1 btn bg-marigold text-white hover:bg-orange-600 text-sm">
+                                <i class="fas fa-shopping-cart"></i> Add to Cart
+                            </button>
+                            <button class="whatsapp-order btn btn-whatsapp flex-1 text-sm">
+                                <i class="fab fa-whatsapp"></i> Order Now
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function getBadgeClass(badge) {
+            const badgeClasses = {
+                'NEW': 'badge-new',
+                'BESTSELLER': 'badge-bestseller',
+                'POPULAR': 'badge-bestseller',
+                'PREMIUM': 'badge-festive',
+                'SAFE': 'badge-new',
+                'QUALITY': 'badge-festive',
+                'SMART': 'badge-new',
+                'FUN': 'badge-bestseller'
+            };
+            return badgeClasses[badge] || 'badge-new';
+        }
+
+        // Initialize page when DOM loads
+        document.addEventListener('DOMContentLoaded', initCategoryPage);
+    </script>
+</body>
+</html>
